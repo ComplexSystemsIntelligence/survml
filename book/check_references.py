@@ -35,7 +35,7 @@ def entries(text: str) -> list[dict]:
         if not m:
             continue
         fields = {}
-        for f in ("title", "author", "year", "doi", "journal", "url", "howpublished"):
+        for f in ("title", "registeredtitle", "author", "year", "doi", "journal", "url", "howpublished"):
             mm = re.search(rf"\b{f}\s*=\s*\{{((?:[^{{}}]|\{{[^{{}}]*\}})*)\}}", chunk, re.S)
             if mm:
                 fields[f] = " ".join(mm.group(1).split())
@@ -82,7 +82,8 @@ def main() -> int:
                 if dc is not None:
                     attrs = dc.get("data", {}).get("attributes", {})
                     title = " ".join(t.get("title", "") for t in attrs.get("titles", [])[:1])
-                    sim = similarity(e.get("title", ""), title)
+                    # a record registered under a title in another language: field "registeredtitle"
+                    sim = max(similarity(e.get("title", ""), title), similarity(e.get("registeredtitle", ""), title))
                     rows.append((e["key"], e["doi"], "ok (DataCite)" if sim >= 0.5 else "CHECK", f"{sim:.2f}",
                                  f"{title[:70]} ({attrs.get('publicationYear')})"))
                     bad += sim < 0.5
