@@ -1,0 +1,65 @@
+\chapter{Root causes of long durations}\label{ch:durations}
+\begin{roadmap}
+The line of research behind this book started on the shop floor: how long does it take to set up a machine for the next product, and why does it sometimes take much longer? This chapter presents the survival analysis of changeover times of Ruppert, Csal\'odi and Abonyi \cite{ruppert2021changeover}: durations as survival times, Cox regression with the products and operators as factors, significance tests that point to the root causes, the check of the proportional hazards assumption with stratification, and the excess duration of every level. A public accelerated life test of capacitors illustrates the analysis.
+\end{roadmap}
+
+\section{Durations as survival times}\label{sec:dur:idea}
+
+The single-minute exchange of die (SMED) philosophy of lean manufacturing aims to shorten changeovers to a few minutes \cite{shingo1985}. Improving them needs data: which product changes, which machines, which operators take long, and is the difference systematic or chance? A changeover is a duration from its start to its end, and the end is an event --- exactly what survival analysis models (\cref{fig:dur:timeline}). The ``survival'' of a setup is the probability that it is still running after $t$ minutes; a long survival is a loss. Censoring occurs when a setup is interrupted by the end of a shift or a recording gap, and it is handled correctly by the survival estimators while it would bias a mean.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[x=6mm, y=6mm, font=\footnotesize]
+  \draw[thick, fcgray, -{Latex[length=2mm]}] (0,0) -- (22,0) node[right]{time};
+  \foreach \a/\b/\c/\l in {1/4/fcblue/{A$\to$B, op1}, 6/12/fcverm/{B$\to$C, op3}, 13.5/16/fcblue/{C$\to$A, op1}, 17.5/21/fcgreen/{A$\to$C, op2}}{
+    \fill[\c!25] (\a,0.3) rectangle (\b,1.3); \draw[\c, thick] (\a,0.3) rectangle (\b,1.3);
+    \node at ({(\a+\b)/2},0.8) {\l};
+    \fill[\c] (\b,0) circle (0.13);}
+  \node[anchor=north, align=center, text=fcgray] at (9,-0.3) {start of a setup = time 0 of a ``life''; its end is the event (dot)};
+  \node[block, text width=60mm, anchor=north] (m) at (11,-2.0) {Cox model: $h(t\mid\text{product},\text{operator})=h_0(t)\,e^{\gamma_{\text{product}}+\gamma_{\text{operator}}}$};
+  \node[result, text width=60mm, anchor=north] at (11,-4.3) {hazard ratio $<1$: slower completion = root cause of a long setup};
+  \draw[arrow] (11,-3.5) -- (11,-4.25);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Changeovers as survival times]{Changeovers as survival times. Every setup is a ``life'' that ends with the event of completion; a Cox model relates the completion hazard to the product change and the operator.}\label{fig:dur:timeline}
+\end{figure}
+
+\section{Cox regression with factors}\label{sec:dur:cox}
+
+With categorical factors --- product change, operator, machine, shift --- coded by indicators against a reference level, the Cox model \eqref{eq:found:cox} gives every level a hazard ratio of completion. A ratio below one means a \emph{slower} completion, i.e.\ a longer duration, than the reference. Three tests read the model:
+\begin{itemize}
+\item the likelihood-ratio test of a whole factor (the model with and without its indicators) says whether the factor matters at all;
+\item the Wald tests of the levels, adjusted for multiplicity by Holm's method, say which levels differ from the reference;
+\item the Schoenfeld residual test \cite{grambsch1994} checks that the effect of a factor is constant in time. A factor that violates the assumption becomes a stratification variable with its own baseline hazard; its effect is then described by the stratified curves rather than by a ratio.
+\end{itemize}
+The \emph{excess duration} of a level turns the ratios into the language of the shop floor: the median duration predicted for the level, with the other factors at their reference levels, minus the median of the fastest level. Summed over the occurrences of a level, it is the time that removing the root cause could save.
+
+\begin{algobox}{Root causes of long durations}{dur}
+\KwIn{durations, completion indicators (1 if the end was observed), categorical factors, numeric covariates}
+\KwOut{hazard ratios with Holm-adjusted tests, factor tests, PH check, excess durations}
+merge rare levels into ``other''; code the factors by indicators against their reference levels\;
+fit the Cox model; test the proportional hazards assumption by the scaled Schoenfeld residuals\;
+\If{a factor violates the assumption}{refit with that factor as a stratum}
+likelihood-ratio test of every factor; Holm-adjusted Wald tests of the levels\;
+predicted median duration of every level; excess over the fastest level\;
+\end{algobox}
+
+\begin{summarybox}{Root causes of long durations}
+A duration is a survival time whose end is the event. Cox regression with categorical factors gives completion hazard ratios; ratios below one point to levels that prolong the process. Factor-level likelihood-ratio tests, Holm-adjusted level tests and the proportional hazards check make the conclusions reliable, and the excess median durations translate them into time to be saved.
+\end{summarybox}
+
+\section{A life test of capacitors}\label{sec:dur:capacitor}
+
+The confidential setup records of the original study \cite{ruppert2021changeover} --- crimping and wire-cutting machines, products and operators --- cannot be shared; the same analysis is shown on a public accelerated life test \cite{meeker1998}. Sixty-four glass capacitors were tested at two temperatures (170 and 180\,\textdegree C) and four voltages (200, 250, 300 and 350\,V), eight units per combination; 32 failed during the test, the others were censored. Here the event is a failure, so a hazard ratio above one means a \emph{shorter} life.
+
+\pysnippet{examples/07_durations/plot_01_capacitor.py}{fit}
+
+Both factors matter: voltage ($\chi^2=15.5$ on 3 degrees of freedom, $p=0.0014$) more than temperature ($\chi^2=5.4$, $p=0.020$). Compared with 200\,V, the failure hazard is 3.6 times higher at 250\,V and about ten times higher at 300 and 350\,V; the higher temperature multiplies it by 2.7 (\cref{fig:dur:capacitor}). The level durations show the practical meaning: at 200\,V fewer than half of the capacitors failed during the test, so the median life is beyond its end; at 250\,V the median is 1087 hours and at 300 or 350\,V 690 hours. In a setup analysis the same table lists the products and operators with their excess minutes.
+
+\exfig[0.75\textwidth]{07_durations/plot_01_capacitor_1}[Hazard ratios of capacitor failure]{Hazard ratios of failure of the glass capacitors by temperature and voltage (references 170\,\textdegree C and 200\,V), with 95\,\% confidence intervals.}{dur:capacitor}
+
+\begin{hintbox}{Practical hints}
+Choose as reference the level that is most frequent or that the process owner considers standard; the ratios are then deviations from normal practice. Merge rare levels (\code{min\_count}), or use a small ridge penalty (\code{penalizer}); a level seen five times cannot carry a reliable ratio. When a factor violates proportional hazards --- for instance an operator who is fast on simple and slow on complex changes --- the stratified curves of that factor tell the story better than a ratio.
+\end{hintbox}
+
+Beyond setups, the same reasoning applies to every duration of a process: repair and maintenance times, waiting and service times, lengths of stay, processing times of documents. The integrated methods of the earlier chapters extend it: mixtures of local models (\cref{ch:mixture}) find groups of changeovers with different dynamics without predefined factors, and sequential patterns with time-dependent confidences (\cref{ch:sequences}) relate the duration of a step to the events that preceded it.

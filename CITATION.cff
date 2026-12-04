@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: "If you use survml, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "survml: integrated survival analysis and machine learning in Python"
+version: "1.0"
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/survml"
+url: "https://complexsystemsintelligence.github.io/survml"
+authors:
+  - family-names: Csalódi
+    given-names: Róbert
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+keywords:
+  - survival analysis
+  - competing risks
+  - Weibull mixture
+  - fuzzy rules
+  - frequent itemsets
+  - sequential pattern mining
+  - Fine-Gray
+  - pseudo-observations
+  - cure model
+  - conformal prediction
+references:
+  - type: thesis
+    title: "Machine learning supported survival analysis"
+    authors:
+      - family-names: Csalódi
+        given-names: Róbert
+    year: 2024
+    institution:
+      name: "University of Pannonia"
+    doi: 10.18136/PE.2024.893
+  - type: article
+    title: "Mixture of survival analysis models — cluster-weighted Weibull distributions"
+    authors:
+      - family-names: Csalódi
+        given-names: Róbert
+      - family-names: Bagyura
+        given-names: Zsolt
+      - family-names: Abonyi
+        given-names: János
+    journal: "IEEE Access"
+    volume: 9
+    start: 152288
+    end: 152299
+    year: 2021
+    doi: 10.1109/ACCESS.2021.3127576
+  - type: article
+    title: "Time-dependent frequent sequence mining-based survival analysis"
+    authors:
+      - family-names: Csalódi
+        given-names: Róbert
+      - family-names: Bagyura
+        given-names: Zsolt
+      - family-names: Vathy-Fogarassy
+        given-names: Ágnes
+      - family-names: Abonyi
+        given-names: János
+    journal: "Knowledge-Based Systems"
+    year: 2024
+    doi: 10.1016/j.knosys.2024.111885

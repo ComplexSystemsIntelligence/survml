@@ -1,0 +1,25 @@
+# Check every DOI of the book's bibliography against Crossref (titles and years)
+# and look for DOIs of the entries that have none. The report is the job summary.
+name: check-references
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "book/references.bib"
+      - "book/check_references.py"
+      - ".github/workflows/check-references.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python book/check_references.py --strict

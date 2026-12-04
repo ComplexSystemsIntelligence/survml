@@ -1,0 +1,105 @@
+\chapter{Integrated survival analysis}\label{ch:intro}
+\begin{roadmap}
+This chapter explains why survival analysis and machine learning should be integrated rather than used side by side, gives an overview of the methods of the book and of the \code{survml} package that implements them, introduces the public data sets of the case studies and shows a first analysis in a few lines of code.
+\end{roadmap}
+
+\section{Why integrate?}\label{sec:intro:why}
+
+Survival analysis studies the time $T$ until an event and its distribution, described equivalently by the survival function $S(t)=P(T>t)$, the hazard or the cumulative incidence (\cref{ch:found}). Its distinguishing feature is \emph{censoring}: for some subjects the event has not happened when the observation ends, and their time is known only to exceed the end of follow-up. Discarding them biases every estimate; treating their censoring time as an event time biases it in the other direction. The product-limit estimator of Kaplan and Meier \cite{kaplan1958} and the proportional hazards model of Cox \cite{cox1972} solved this problem for the two most common questions --- how the survival curve looks, and how covariates shift it --- and became the standard tools of medicine, reliability engineering and the social sciences \cite{kalbfleisch2002,klein2003,andersen1993}.
+
+These tools describe a population; they do not discover its structure. A Kaplan--Meier curve stratified by a categorical variable cannot handle continuous variables without arbitrary cut points. A Cox model assumes that every covariate multiplies the hazard by the same factor at all times, an assumption that fails as soon as the population is a mixture of groups with different dynamics. Neither of them looks at the \emph{events} that precede the outcome: the courses a student fails, the diagnoses that precede a stroke, the order in which complications appear after a transplantation.
+
+Machine learning offers exactly what is missing: clustering finds the groups, frequent pattern mining finds the event combinations and sequences, classifiers learn non-linear risk functions. Used naively, however, these methods ignore censoring: a cluster algorithm does not know that a short follow-up is not a short life, and the confidence of an association rule does not know that the consequent may still come. The methods of this book integrate the two worlds so that the machine learning model and the survival model are estimated together, and the logic of risk sets and censoring is kept \cite{wang2019}.
+
+\section{Overview of the methods}\label{sec:intro:overview}
+
+\Cref{fig:intro:map} places the methods of the book on a map. The classical estimators (\cref{ch:found}) are the common ground: every integrated algorithm ends in a Kaplan--Meier curve, an Aalen--Johansen cumulative incidence or a parametric likelihood, and \code{survml} implements them once, with case weights, so that cluster memberships, bootstrap multiplicities and inverse-probability weights can enter directly.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[node distance=5mm and 6mm, font=\small]
+  \node[data, text width=27mm] (d1) {times, censoring,\\continuous and\\discrete variables};
+  \node[data, text width=27mm, below=of d1] (d2) {events per period\\(itemsets) and\\competing outcomes};
+  \node[data, text width=27mm, below=of d2] (d3) {event logs\\(traces with\\time stamps)};
+  \node[data, text width=27mm, below=of d3] (d4) {durations with\\categorical factors};
+  \node[block, text width=31mm, right=9mm of d1] (m1) {EM clustering of local\\survival models\\(\cref{ch:mixture})};
+  \node[block, text width=31mm, right=9mm of d2] (m2) {frequent itemsets and\\association rules\\(\cref{ch:itemsets})};
+  \node[block, text width=31mm, right=9mm of d3] (m3) {frequent sequences and\\sequential rules\\(\cref{ch:sequences})};
+  \node[block, text width=31mm, right=9mm of d4] (m4) {Cox regression with\\significance tests\\(\cref{ch:durations})};
+  \node[result, text width=30mm, right=9mm of m1] (r1) {fuzzy rules with local\\Weibull consequents};
+  \node[result, text width=30mm, right=9mm of m2] (r2) {cumulative incidence\\of patterns of events};
+  \node[result, text width=30mm, right=9mm of m3] (r3) {time-dependent\\confidences with bands};
+  \node[result, text width=30mm, right=9mm of m4] (r4) {root causes and\\excess durations};
+  \foreach \i in {1,2,3,4}{\draw[arrow] (d\i) -- (m\i); \draw[arrow] (m\i) -- (r\i);}
+  \node[draw=fcgray, dashed, rounded corners, fit=(m1)(m4), inner sep=3mm, label={[font=\footnotesize\color{fcgray}]above:integrated algorithms}] {};
+  \node[block, fill=fcgray!8, draw=fcgray, text width=118mm, below=10mm of m4.south, anchor=north] (core) {classical core with weights: Kaplan--Meier, Nelson--Aalen, Aalen--Johansen, log-rank tests, bootstrap (\cref{ch:found})\\
+  beyond the classical toolbox: Fine--Gray, pseudo-observations, RMST, cure models, stacking, conformal bounds (\cref{ch:competing,ch:beyond})};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The methods of the book]{The methods of the book. Each integrated algorithm takes a different kind of data, couples a machine learning model with a survival estimator and returns an interpretable result. All of them rest on the classical estimators of the core, and the methods beyond the classical toolbox complete the analysis of competing risks, restricted means, cured fractions and prediction bounds.}\label{fig:intro:map}
+\end{figure}
+
+\paragraph{Mixtures of local survival models} (\cref{ch:mixture}). A heterogeneous population is a mixture of homogeneous groups, each with its own Weibull survival and its own region in the space of the explanatory variables. Expectation--maximization estimates both at once; with independent variables every cluster becomes a Takagi--Sugeno fuzzy rule \emph{if age is around 45 and the tumour is large, then $S(t)=\exp[-(t/6.7)^{0.99}]$}.
+
+\paragraph{Frequent itemsets and competing risks} (\cref{ch:itemsets}). When subjects are followed over periods --- semesters, years of follow-up --- the triggering events of each period form an itemset. Association rules from frequent itemsets to the competing outcomes give their supports and confidences, and these numbers alone determine the cumulative incidence of an outcome for the subjects that share a pattern of events.
+
+\paragraph{Sequential patterns with time-dependent confidences} (\cref{ch:sequences}). A frequent sequence $\langle A\to B\rangle$ with confidence 0.6 says that $B$ follows $A$ in 60\,\% of the cases, but not when. Survival analysis of the elapsed times turns the confidence into a function of time, with bootstrap bands, log-rank comparisons and, new in this book, an estimator that handles censoring and terminal events.
+
+\paragraph{Root causes of long durations} (\cref{ch:durations}). A changeover time is a survival time whose end is the event. Cox regression with the products and operators as factors finds the levels that significantly prolong it.
+
+\paragraph{Beyond the classical toolbox} (\cref{ch:competing,ch:beyond}). The Fine--Gray model \cite{fine1999} regresses the cumulative incidence of a competing risk; pseudo-observations \cite{andersen2003,andersen2010} make any survival quantity a regression target; the restricted mean survival time \cite{royston2013rmst} replaces the hazard ratio when hazards cross; mixture cure models \cite{amico2018} separate whether from when; survival stacking \cite{craig2025} lets any classifier learn a hazard; conformal inference \cite{candes2023,gui2024} wraps any survival model into lower prediction bounds with a coverage guarantee. None of these methods has a Python implementation in the established packages \code{lifelines} \cite{davidsonpilon2019} and \code{scikit-survival} \cite{polsterl2020}.
+
+\section{The survml package}\label{sec:intro:package}
+
+\code{survml} is a pure Python package built on NumPy, SciPy, pandas, scikit-learn and matplotlib; it uses \code{lifelines} for the Cox model. It is installed with
+\begin{lstlisting}
+pip install survml
+\end{lstlisting}
+\Cref{tab:intro:modules} lists its modules. The estimators follow the conventions of scikit-learn where they fit: parameters are set in the constructor, \code{fit} returns the estimator, fitted attributes end with an underscore, and results are pandas tables. Event codes are uniform: 0 is censoring, $1,2,\dots$ are the causes of failure. Plots are in \code{survml.viz}; every function returns the matplotlib axes and accepts \code{ax=}.
+
+\begin{table}[htbp]\centering\small
+\caption{Modules of \code{survml}.}\label{tab:intro:modules}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}X@{}}
+\toprule Module & Contents\\\midrule
+\code{core} & weighted Kaplan--Meier, Nelson--Aalen, Aalen--Johansen, log-rank tests, bootstrap bands\\
+\code{distributions} & Weibull, exponential, log-normal and log-logistic models for weighted censored data\\
+\code{mixture} & cluster-weighted mixtures of local survival models, fuzzy rules\\
+\code{patterns} & frequent itemsets, frequent sequences, sequential rules\\
+\code{itemsets} & period-wise itemsets, rules to competing outcomes, cumulative incidences\\
+\code{sequences} & time-dependent confidences of sequences and sequential rules\\
+\code{changeover} & root causes of long durations by Cox regression\\
+\code{competing}, \code{pseudo}, \code{restricted} & Fine--Gray regression, pseudo-observations, RMST and RMTL\\
+\code{cure}, \code{stacking}, \code{conformal} & mixture cure models, survival stacking, conformal bounds\\
+\code{metrics} & concordance, Brier score, D-calibration\\
+\code{datasets}, \code{simulate}, \code{viz} & public data, simulators with known truth, plots\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The data of the book}\label{sec:intro:data}
+
+The case studies use public data only (\cref{tab:intro:data}). The loaders of \code{survml.datasets} download every file once into a local folder, verify its SHA-256 checksum and return tidy tables; the medical and reliability data come from the R packages \code{survival}, \code{mstate}, \code{asaur} and \code{MASS} through the Rdatasets collection \cite{rdatasets}, the education data from the UCI repository. The case studies of the thesis --- student records of the University of Pannonia, hospital records, machine setups --- are confidential; the public data sets were chosen so that every method meets the same kind of problem.
+
+\begin{table}[htbp]\centering\small
+\caption{Public data sets of the case studies.}\label{tab:intro:data}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}X@{}}
+\toprule Data & Size & Used for\\\midrule
+Rotterdam breast cancer \cite{royston2013rotterdam} & 2982 patients & mixtures of local models (\cref{sec:mix:rotterdam}), stacking (\cref{sec:beyond:stacking})\\
+Veterans' lung cancer trial \cite{kalbfleisch2002} & 137 patients & Kaplan--Meier and log-rank, RMST\\
+Malignant melanoma \cite{andersen1993} & 205 patients & mixture cure model\\
+MGUS \cite{kyle2002} & 1384 patients & competing risks, Fine--Gray, pseudo-observations\\
+EBMT transplantation \cite{dewreede2011} & 2279 patients & sequential patterns of pathways (\cref{sec:seq:ebmt})\\
+PBC sequential visits \cite{murtaugh1994} & 312 patients & itemsets per year, sequential rules\\
+Glass capacitor life test \cite{meeker1998} & 64 units & root causes of durations\\
+OULAD \cite{kuzilek2017} & 32\,593 registrations & periods of assessments, conformal bounds\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{A first analysis}\label{sec:intro:first}
+
+The following lines load the EBMT data, mine the frequent pathways of complications after stem cell transplantation and turn the confidence of the continuation ``recovery $\to$ relapse'' into a function of time with a bootstrap band --- the method of \cref{ch:sequences} in one call.
+
+\pysnippet{examples/04_sequences/plot_01_ebmt_sequences.py}{fit}
+
+The table shows, for example, that 82\,\% of the patients with a relapse died afterwards, with a median delay of 92 days. \Cref{sec:seq:ebmt} continues the analysis.

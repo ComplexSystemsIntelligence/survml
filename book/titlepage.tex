@@ -1,0 +1,38 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Integrated Survival\\Analysis and Machine\\Learning in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The {\ttfamily survml} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}R\'obert Csal\'odi\\J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\\HUN-REN--PE Complex Systems Research Group\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Integrated Survival Analysis and Machine Learning in Python. The \texttt{survml} toolbox}\\
+R\'obert Csal\'odi, J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 R\'obert Csal\'odi, J\'anos Abonyi. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{survml} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/survml}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/survml}\\
+Installation: \texttt{pip install survml}
+
+\bigskip
+\noindent The integrated algorithms of the book were developed in the doctoral thesis of R\'obert Csal\'odi (\emph{Machine learning supported survival analysis}, University of Pannonia, 2024, \href{https://doi.org/10.18136/PE.2024.893}{doi:10.18136/PE.2024.893}) and in the papers it is based on. The public data come from the R packages \texttt{survival}, \texttt{mstate}, \texttt{asaur} and \texttt{MASS} through the Rdatasets collection, and from the Open University Learning Analytics Dataset. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in IBM Plex Serif, IBM Plex Math, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows the bootstrap draws of the time-dependent confidence functions of patient pathways after stem cell transplantation, computed with \texttt{survml}.\par}

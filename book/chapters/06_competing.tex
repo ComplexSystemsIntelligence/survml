@@ -1,0 +1,57 @@
+\chapter{Competing-risks regression}\label{ch:competing}
+\begin{roadmap}
+\Cref{ch:itemsets} estimated cumulative incidences for segments defined by patterns of events. This chapter regresses them on covariates. It presents the Fine--Gray proportional subdistribution hazards model with its inverse-probability-of-censoring weights and robust variance, regression on jackknife pseudo-observations as a flexible alternative, and the restricted mean time lost, which splits the time lost before a horizon by cause. The case study is progression to a plasma cell malignancy in monoclonal gammopathy, where death from other causes competes.
+\end{roadmap}
+
+\section{Two hazards, two regressions}\label{sec:comp:two}
+
+With competing risks a regression model can target either hazard of \cref{sec:found:competing}. A Cox model of the cause-specific hazard \eqref{eq:found:cs}, fitted by censoring the competing events, describes the \emph{rate} of the event among those still free of any event; it is the right model for aetiology, but its coefficients do not translate into the cumulative incidence, which also depends on the hazards of the other causes \cite{putter2007}. A covariate can raise the cause-specific hazard of progression and still lower the probability of progression, if it raises the hazard of death even more. For prediction --- what is the probability that \emph{this} patient progresses within ten years? --- the cumulative incidence itself must be modelled.
+
+\section{The Fine--Gray model}\label{sec:comp:fg}
+
+Fine and Gray \cite{fine1999} model the subdistribution hazard \eqref{eq:found:sd} of cause $c$ proportionally,
+\begin{equation}\label{eq:comp:fg}
+\lambda_c(t\mid\vz)=\lambda_{c,0}(t)\exp(\vz\T\vbeta),\qquad
+F_c(t\mid\vz)=1-\exp\bigl[-\Lambda_{c,0}(t)\,e^{\vz\T\vbeta}\bigr],
+\end{equation}
+so that $\exp(\beta_k)$, the subdistribution hazard ratio, acts monotonically on the cumulative incidence. The risk set of the subdistribution hazard contains the subjects still free of any event and, with weights, those who failed from a competing cause before $t$. Because the latter would have been censored at some point, their weight at time $u$ is the probability that they would still be under observation,
+\begin{equation}\label{eq:comp:weights}
+w_i(u)=\frac{\hat G(u-)}{\hat G(\min(u,T_i)-)},
+\end{equation}
+with $\hat G$ the Kaplan--Meier estimate of the censoring distribution. The coefficients maximize the weighted partial likelihood
+\begin{equation}\label{eq:comp:pl}
+\ell(\vbeta)=\sum_{i:\,\delta_i=c}\Bigl[\vz_i\T\vbeta-\log\sum_{j}w_j(t_i)\,e^{\vz_j\T\vbeta}\Bigr],
+\end{equation}
+which \code{survml} solves by Newton--Raphson with step halving; the baseline cumulative subdistribution hazard is the weighted Breslow estimator $\hat\Lambda_{c,0}(t)=\sum_{t_i\le t,\delta_i=c}1/\sum_j w_j(t_i)e^{\vz_j\T\hat{\vbeta}}$. The robust (sandwich) variance uses the score residuals of \eqref{eq:comp:pl}; it treats $\hat G$ as known and omits a term of the exact variance of Fine and Gray that is usually small. A simulation from the Fine--Gray design (\code{simulate.make\_competing\_risks}) with 150 replicates of 600 subjects (seeds 1000--1149) gives mean estimates of 0.500 and $-0.504$ for true values of 0.5 and $-0.5$, and the mean robust standard errors (0.075, 0.076) match the empirical standard deviations of the estimates (0.070, 0.080). Without covariates the model reproduces the Aalen--Johansen estimator.
+
+\section{Pseudo-observations}\label{sec:comp:pseudo}
+
+Every quantity that the Kaplan--Meier or Aalen--Johansen estimator can estimate for the whole sample --- a survival probability, a restricted mean, a cumulative incidence --- can become a regression target through pseudo-observations \cite{andersen2003,andersen2010}. With $\hat\theta$ the estimate from all $N$ subjects and $\hat\theta_{-i}$ the estimate without subject $i$, the jackknife pseudo-observation
+\begin{equation}\label{eq:comp:pseudo}
+\hat\theta_i=N\hat\theta-(N-1)\hat\theta_{-i}
+\end{equation}
+behaves like an uncensored observation of $\theta$ for subject $i$: its expectation given the covariates is approximately $\theta(\vz_i)$. A generalized linear model $g\{E[\hat\theta_i]\}=\vz_i\T\vbeta$ fitted by estimating equations, with the sandwich variance clustered on the subjects, completes the method. The link chooses the model: the complementary log--log link for a cumulative incidence, $F=1-\exp(-e^{\eta})$, is a proportional subdistribution hazards model like \eqref{eq:comp:fg}, but at a finite set of times; the identity or log link for the restricted mean gives differences or ratios of mean event-free time (\cref{sec:beyond:rmst}). With several evaluation times every time gets its own intercept. \code{survml} computes the leave-one-out Kaplan--Meier curves of all subjects at once in closed form, by removing each subject from the risk sets it belongs to; for the Aalen--Johansen estimator it refits.
+
+\section{Restricted mean time lost}\label{sec:comp:rmtl}
+
+Integrating the cumulative incidence up to a horizon $\tau$ gives the restricted mean time lost to cause $c$, $\RMTL_c(\tau)=\int_0^\tau F_c(u)\,du$ \cite{andersen2013rmtl}. The restricted mean survival time and the times lost to the causes add up to the horizon, $\RMST(\tau)+\sum_c\RMTL_c(\tau)=\tau$, so the time lost is split by cause in the natural unit of time.
+
+\begin{summarybox}{Competing-risks regression}
+The Fine--Gray model regresses the cumulative incidence through a proportional subdistribution hazard; the subjects of competing events stay in the risk set with inverse-probability-of-censoring weights, and the robust variance comes from score residuals. Pseudo-observations turn survival probabilities, restricted means and cumulative incidences at chosen times into outcomes of an ordinary GLM. The restricted mean time lost splits the time lost before a horizon by cause.
+\end{summarybox}
+
+\section{Progression in monoclonal gammopathy}\label{sec:comp:mgus}
+
+Patients with monoclonal gammopathy of undetermined significance (MGUS) are at risk of progressing to a plasma cell malignancy, but most of them die of other causes first \cite{kyle2002}. Of the 1338 patients of the Mayo Clinic cohort with complete covariates, 112 progressed and 838 died without progression (\cref{fig:found:aj}).
+
+\pysnippet{examples/05_competing/plot_01_mgus_fine_gray.py}{fg}
+
+The size of the M-spike is the only strong predictor of progression: each g/dl multiplies the subdistribution hazard by 2.48 (95\,\% CI 1.82--3.37). Age \emph{lowers} the cumulative incidence of progression (0.982 per year), not because old age protects from malignancy but because older patients die of other causes first --- a typical competing-risks effect that a cause-specific model would not show (\cref{fig:comp:fg}). Sex, haemoglobin and creatinine have no significant effect.
+
+\exfig[0.75\textwidth]{05_competing/plot_01_mgus_fine_gray_1}[Fine--Gray subdistribution hazard ratios in MGUS]{Subdistribution hazard ratios of progression to a plasma cell malignancy in 1338 MGUS patients (Fine--Gray model, robust 95\,\% confidence intervals).}{comp:fg}
+
+\pysnippet{examples/05_competing/plot_01_mgus_fine_gray.py}{pseudo}
+
+Regression on the pseudo-observations of the cumulative incidence at 5, 10 and 20 years with the complementary log--log link confirms the result with a different estimator: the M-spike coefficient is 1.02 (SE 0.24) against 0.91 (0.16) in the Fine--Gray model, the other coefficients are not significant. The time-specific intercepts trace the baseline incidence. \Cref{fig:comp:cif} shows the predicted cumulative incidence of progression for a typical patient with an M-spike of 0.5 and 2.0\,g/dl.
+
+\exfig[0.75\textwidth]{05_competing/plot_01_mgus_fine_gray_2}[Predicted incidence of progression by M-spike size]{Predicted cumulative incidence of progression for a patient with median covariates and an M-spike of 0.5 or 2.0\,g/dl (Fine--Gray model).}{comp:cif}

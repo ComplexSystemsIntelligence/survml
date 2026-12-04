@@ -1,0 +1,115 @@
+\chapter{Classical building blocks}\label{ch:found}
+\begin{roadmap}
+Every integrated method of the book ends in one of a few classical estimators. This chapter introduces them in the form in which \code{survml} uses them: the functions that describe a survival time, censoring and risk sets, the Kaplan--Meier and Nelson--Aalen estimators with case weights, maximum likelihood for parametric models, competing risks with the cause-specific and the subdistribution view and the Aalen--Johansen estimator, the log-rank test, the Cox model and the bootstrap. Two public cohorts illustrate them.
+\end{roadmap}
+
+\section{Functions of a survival time}\label{sec:found:functions}
+
+A non-negative random variable $T$ --- the time until an event --- is described equivalently by five functions (\cref{fig:found:functions}). The survival function $S(t)=P(T>t)$ is the probability that the event has not happened by $t$; the distribution function is $F(t)=1-S(t)$ and the density $f(t)=F'(t)$. The hazard
+\begin{equation}\label{eq:found:hazard}
+h(t)=\lim_{\Delta t\to0}\frac{P(t\le T<t+\Delta t\mid T\ge t)}{\Delta t}=\frac{f(t)}{S(t)}
+\end{equation}
+is the instantaneous rate of the event among those still at risk, and the cumulative hazard $\Lambda(t)=\int_0^t h(u)\,du$ gives back the survival function as $S(t)=\exp[-\Lambda(t)]$. The Weibull distribution, the workhorse of reliability and of \cref{ch:mixture}, has
+\begin{equation}\label{eq:found:weibull}
+S(t)=\exp\bigl[-(t/\theta)^{\beta}\bigr],\qquad h(t)=\frac{\beta}{\theta}\Bigl(\frac{t}{\theta}\Bigr)^{\beta-1},
+\end{equation}
+with scale $\theta$ and shape $\beta$: a decreasing hazard for $\beta<1$ (infant mortality, early dropout), a constant one for $\beta=1$ (the exponential distribution), an increasing one for $\beta>1$ (wear-out).
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[font=\small, node distance=6mm and 14mm]
+  \node[block, text width=28mm] (S) {survival\\$S(t)=P(T>t)$};
+  \node[block, text width=28mm, right=of S] (F) {distribution\\$F(t)=1-S(t)$};
+  \node[block, text width=28mm, right=of F] (f) {density\\$f(t)=F'(t)$};
+  \node[block, text width=28mm, below=12mm of f] (h) {hazard\\$h(t)=f(t)/S(t)$};
+  \node[block, text width=28mm, below=12mm of S] (L) {cumulative hazard\\$\Lambda(t)=\int_0^t h$};
+  \draw[arrow] (S) -- (F); \draw[arrow] (F) -- (f); \draw[arrow] (f) -- (h);
+  \draw[arrow] (h) -- node[above, font=\footnotesize]{integrate} (L);
+  \draw[arrow] (L) -- node[left, font=\footnotesize]{$S=e^{-\Lambda}$} (S);
+  \node[result, text width=28mm, below=6mm of L] (km) {Kaplan--Meier};
+  \node[result, text width=28mm, right=14mm of km] (na) {Nelson--Aalen};
+  \node[result, text width=28mm, below=6mm of h] (ml) {maximum likelihood\\(parametric)};
+  \draw[arrow, fcverm!70] (km.north) to[bend left=20] (S.south west);
+  \draw[arrow, fcverm!70] (na.north) to[bend right=10] (L.south east);
+  \draw[arrow, fcverm!70] (ml) -- (h);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Functions of a survival time]{The functions that describe a survival time and their relations (blue) with the estimators that target them (red). Any one of them determines the others; the Kaplan--Meier estimator targets the survival function, the Nelson--Aalen estimator the cumulative hazard, parametric maximum likelihood all of them at once.}\label{fig:found:functions}
+\end{figure}
+
+\section{Censoring and risk sets}\label{sec:found:censoring}
+
+The sample consists of pairs $(t_n,\delta_n)$, $n=1,\dots,N$, where $t_n=\min(T_n,C_n)$ is the observed time, $C_n$ the censoring time and $\delta_n=\mathbb 1\{T_n\le C_n\}$ the event indicator. All estimators of this chapter assume \emph{independent censoring}: given the covariates, the censoring time carries no information on the event time. Let $t_1<t_2<\dots$ be the distinct observed times; the \emph{risk set} at $t_f$ contains the subjects still under observation, $N_f=\abs{\{n:t_n\ge t_f\}}$, and $m_f$ of them have the event at $t_f$. Censored subjects contribute to the risk sets until their censoring time and then leave without an event.
+
+Two variants of the risk set appear later. With \emph{delayed entry} (left truncation) a subject enters the risk set only at its entry time $e_n$, $N_f=\abs{\{n:e_n<t_f\le t_n\}}$; \code{survml} supports it in every non-parametric estimator. With \emph{case weights} $w_n\ge0$ the counts become sums of weights, $N_f=\sum_{n:t_n\ge t_f}w_n$ and $m_f=\sum_{n:t_n=t_f,\delta_n=1}w_n$. Weights are what the integrated methods need: the membership of a subject in a cluster (\cref{ch:mixture}), the multiplicity of a subject in a bootstrap sample, the inverse probability of being uncensored (\cref{ch:competing}).
+
+\section{Kaplan--Meier and Nelson--Aalen}\label{sec:found:km}
+
+The probability of surviving the interval up to $t_f$ given survival before it is estimated by $1-m_f/N_f$, and the survival function by the product of these conditional probabilities \cite{kaplan1958}:
+\begin{equation}\label{eq:found:km}
+\hat S(t)=\prod_{f:\,t_f\le t}\Bigl(1-\frac{m_f}{N_f}\Bigr).
+\end{equation}
+Its variance is estimated by Greenwood's formula $\widehat{\Var}\,\hat S(t)=\hat S(t)^2\sum_{t_f\le t}m_f/[N_f(N_f-m_f)]$, and pointwise confidence intervals are computed on the log--log scale, which keeps them inside $[0,1]$ \cite{klein2003}. The Nelson--Aalen estimator of the cumulative hazard sums the conditional event rates \cite{nelson1972,aalen1978}:
+\begin{equation}\label{eq:found:na}
+\hat\Lambda(t)=\sum_{f:\,t_f\le t}\frac{m_f}{N_f}.
+\end{equation}
+In \code{survml} both are classes with a \code{fit(time, event, weights=None, entry=None)} method; the fitted \code{KaplanMeier} offers the curve with its confidence band, \code{predict(t)}, \code{quantile(p)}, \code{median\_} and \code{rmst(tau)}. The test suite checks them against \code{lifelines} to machine precision, including delayed entry, and checks that integer weights give the same curve as replicated rows.
+
+\section{Parametric models and weighted likelihood}\label{sec:found:ml}
+
+A parametric model $f(t\mid\vTheta)$ is fitted by maximizing the censored log-likelihood: an event contributes its density, a censored time its survival probability. With case weights $r_n$,
+\begin{equation}\label{eq:found:loglik}
+\ell(\vTheta)=\sum_{n=1}^{N} r_n\bigl[\delta_n\log f(t_n\mid\vTheta)+(1-\delta_n)\log S(t_n\mid\vTheta)\bigr].
+\end{equation}
+For the Weibull model \eqref{eq:found:weibull} the score equations separate. With $R=\sum_n r_n\delta_n$ the weighted number of events,
+\begin{equation}\label{eq:found:weibull-ml}
+\theta^{\beta}=\frac{\sum_n r_n t_n^{\beta}}{R},\qquad
+\frac{R}{\beta}+\sum_n r_n\delta_n\log t_n-R\,\frac{\sum_n r_n t_n^{\beta}\log t_n}{\sum_n r_n t_n^{\beta}}=0,
+\end{equation}
+so the shape is the root of a monotone function of one variable and the scale follows in closed form. Without censoring ($\delta_n\equiv1$) these are exactly the M-step equations of the mixture algorithm of Csal\'odi et al.\ \cite{csalodi2021mixture}; \code{survml.distributions} solves them by Brent's method and fits the exponential, log-normal and log-logistic models by numerical optimization of \eqref{eq:found:loglik}.
+
+\section{Competing risks}\label{sec:found:competing}
+
+Often a subject can experience one of several events, and the first one ends the observation of the others: a student graduates or drops out, a patient progresses to a malignancy or dies of another cause. With causes $c=1,\dots,C$ the observation is $(t_n,\delta_n)$ with $\delta_n\in\{0,1,\dots,C\}$. Two hazards describe cause $c$ \cite{putter2007}. The \emph{cause-specific} hazard
+\begin{equation}\label{eq:found:cs}
+h^{c}_{CS}(t)=\lim_{\Delta t\to0}\frac{P(t\le T<t+\Delta t,\ \text{cause}=c\mid T\ge t)}{\Delta t}
+\end{equation}
+is the rate among those still free of \emph{any} event; the \emph{subdistribution} hazard \cite{fine1999}
+\begin{equation}\label{eq:found:sd}
+h^{c}_{SD}(t)=\lim_{\Delta t\to0}\frac{P(t\le T<t+\Delta t,\ \text{cause}=c\mid T\ge t\ \text{or}\ (T<t,\ \text{cause}\ne c))}{\Delta t}
+\end{equation}
+keeps the subjects of competing events in the risk set, as if they could never experience cause $c$. The quantity of interest is the \emph{cumulative incidence function} $\CIF_c(t)=P(T\le t,\ \text{cause}=c)$, the probability of failing from cause $c$ by time $t$. One minus the Kaplan--Meier curve of cause $c$, with the other events censored, overestimates it: censoring pretends that the dead could still progress. The Aalen--Johansen estimator \cite{putter2007} multiplies the cause-specific rate with the all-cause survival just before:
+\begin{equation}\label{eq:found:aj}
+\widehat{\CIF}_c(t)=\sum_{f:\,t_f\le t}\hat S(t_{f-1})\,\frac{m_{c,f}}{N_f},
+\end{equation}
+and the curves of all causes add up to $1-\hat S(t)$. \Cref{fig:found:aj} shows the difference on the MGUS cohort: twenty years after the diagnosis the naive estimate of progression is 0.21, the cumulative incidence 0.10, because most patients die of other causes first. The test suite checks \code{AalenJohansen} against \code{scikit-survival}.
+
+\exfig{01_basics/plot_01_kaplan_meier_2}[Cumulative incidence of progression and death in MGUS]{Cumulative incidence of progression to a plasma cell malignancy and of death without progression in 1384 patients with monoclonal gammopathy (Aalen--Johansen estimator). The dashed curve, one minus the Kaplan--Meier estimate with deaths censored, overestimates the probability of progression.}{found:aj}
+
+\pysnippet{examples/01_basics/plot_01_kaplan_meier.py}{aj}
+
+\section{Comparing survival curves}\label{sec:found:logrank}
+
+The log-rank test compares the survival of $k$ groups \cite{peto1972}. At every event time the observed events of group $j$, $m_{jf}$, are compared with their expectation under the null hypothesis of equal hazards, $E_{jf}=N_{jf}m_f/N_f$; the weighted sums $U_j=\sum_f W_f(m_{jf}-E_{jf})$ with the hypergeometric covariance give a $\chi^2$ statistic with $k-1$ degrees of freedom. The weights $W_f\equiv1$ give the log-rank test, which is most powerful under proportional hazards; the Fleming--Harrington weights $W_f=\hat S(t_{f-1})^{p}[1-\hat S(t_{f-1})]^{q}$ emphasize early ($p>0$) or late ($q>0$) differences \cite{harrington1982}. \code{pairwise\_logrank} compares all pairs and adjusts the p-values by Holm's method.
+
+\exfig{01_basics/plot_01_kaplan_meier_1}[Kaplan--Meier curves of the veterans' trial]{Kaplan--Meier curves with 95\,\% confidence bands of the two arms of the veterans' lung cancer trial. The curves cross; the log-rank test finds no difference ($\chi^2=0.008$, $p=0.93$).}{found:km}
+
+\Cref{fig:found:km} shows the classical example of the veterans' lung cancer trial: the curves cross, and neither the log-rank test ($p=0.93$) nor a test that emphasizes late differences ($p=0.37$) finds a difference. Crossing curves are a warning that a single hazard ratio would misrepresent the comparison; \cref{sec:beyond:rmst} returns to the trial with the restricted mean survival time.
+
+\pysnippet{examples/01_basics/plot_01_kaplan_meier.py}{km}
+
+\section{The Cox model}\label{sec:found:cox}
+
+The proportional hazards model of Cox \cite{cox1972} relates the hazard to covariates $\vz$,
+\begin{equation}\label{eq:found:cox}
+h(t\mid\vz)=h_0(t)\exp(\vz\T\vgamma),\qquad S(t\mid\vz)=S_0(t)^{\exp(\vz\T\vgamma)},
+\end{equation}
+leaves the baseline hazard $h_0$ unspecified and estimates $\vgamma$ by maximizing the partial likelihood; $\exp(\gamma_k)$ is the hazard ratio of a unit increase of $z_k$. The baseline cumulative hazard follows from a weighted Nelson--Aalen (Breslow) estimator. The model assumes that the hazard ratios are constant in time; the scaled Schoenfeld residuals test this assumption \cite{grambsch1994}, and a covariate that violates it can become a stratification variable with its own baseline. \code{survml} uses the Cox model of \code{lifelines} \cite{davidsonpilon2019} and builds on it in \cref{ch:durations}; survival stacking (\cref{sec:beyond:stacking}) gives a classifier-based approximation of it.
+
+\section{The bootstrap}\label{sec:found:bootstrap}
+
+Many integrated estimators have no tractable variance: the confidence of a rule found by pattern mining, multiplied by a Kaplan--Meier curve of the subset of subjects that support it, is a complicated function of the data. The nonparametric bootstrap \cite{efron1994} redraws the subjects with replacement, recomputes the curve on every redrawn sample and takes the pointwise $\alpha/2$ and $1-\alpha/2$ percentiles as a band. \code{bootstrap\_band(statistic, n, n\_boot)} implements it for any curve-valued statistic; \cref{ch:sequences} uses it for the time-dependent confidences.
+
+\begin{summarybox}{Classical building blocks}
+Censored data are summarized by risk sets $N_f$ and event counts $m_f$; with weights both become sums of weights. The Kaplan--Meier estimator multiplies the conditional survival probabilities $1-m_f/N_f$; the Nelson--Aalen estimator sums the rates $m_f/N_f$; the Aalen--Johansen estimator weights the cause-specific rates by the all-cause survival and gives the cumulative incidence of competing risks. Parametric models maximize the weighted censored likelihood \eqref{eq:found:loglik}; for the Weibull model its solution is one root and one closed form. Log-rank tests compare curves, the Cox model relates hazards to covariates, the bootstrap gives bands where no formula does.
+\end{summarybox}

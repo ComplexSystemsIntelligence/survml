@@ -1,0 +1,61 @@
+% ---------------------------------------------------------------------------
+% survml visual identity (the house style of the group's toolboxes): colors,
+% display font and the logo mark. Shared by the book (preamble.tex), the cover,
+% the banner and the software documentation. Colors: Pannon blue for structure,
+% the Okabe--Ito colors of the logo and of every data figure.
+% Works with pdfLaTeX (raleway package) and with LuaLaTeX/XeLaTeX (fontspec,
+% Raleway OpenType files).
+% ---------------------------------------------------------------------------
+\definecolor{fcnavy}{HTML}{14304A}   % cover and dark backgrounds
+\definecolor{fcbrand}{HTML}{285780}  % headings, rules, links
+\definecolor{fcink}{HTML}{1F2A36}    % running text in headings
+\definecolor{fcblue}{HTML}{0072B2}
+\definecolor{fcverm}{HTML}{D55E00}
+\definecolor{fcgreen}{HTML}{009E73}
+\definecolor{fcpurple}{HTML}{CC79A7}
+\definecolor{fcorange}{HTML}{E69F00}
+\definecolor{fcsky}{HTML}{56B4E9}
+\definecolor{fcgray}{HTML}{6B7785}
+\definecolor{fcpaper}{HTML}{F4F6F8}
+\definecolor{fclight}{HTML}{9CC3E6}  % light accent on dark backgrounds
+
+% display face: Raleway
+\ifdefined\fcfontspec
+  \newfontfamily\fcdisplay{Raleway-v4013-Regular.otf}[Numbers=Lining]
+  \newfontfamily\fcblack{Raleway-v4013-Black.otf}[Numbers=Lining]
+  \newfontfamily\fcbold{Raleway-v4013-Bold.otf}[Numbers=Lining]
+  \newfontfamily\fcsemi{Raleway-v4013-SemiBold.otf}[Numbers=Lining]
+  \newfontfamily\fcmedium{Raleway-v4013-Medium.otf}[Numbers=Lining]
+  \newfontfamily\fclightface{Raleway-v4013-Light.otf}[Numbers=Lining]
+  \providecommand{\plexmono}{\ttfamily}
+\else
+  \providecommand{\fcdisplay}{\fontfamily{Raleway-TLF}\selectfont}
+  \providecommand{\fcblack}{\fontfamily{Raleway-TLF}\fontseries{k}\selectfont}
+  \providecommand{\fcbold}{\fontfamily{Raleway-TLF}\fontseries{b}\selectfont}
+  \providecommand{\fcsemi}{\fontfamily{Raleway-TLF}\fontseries{sb}\selectfont}
+  \providecommand{\fcmedium}{\fontfamily{Raleway-TLF}\fontseries{mb}\selectfont}
+  \providecommand{\fclightface}{\fontfamily{Raleway-TLF}\fontseries{l}\selectfont}
+\fi
+
+% logo mark of survml: three local survival curves of a cluster-weighted mixture
+% (Okabe--Ito blue, vermilion and green Weibull curves with different shapes)
+% fanning out from S(0)=1 above the Kaplan--Meier staircase of the population.
+% \fclogo[<scale>]; unit = 1cm at scale 1.
+\newcommand{\fclogo}[1][1]{\fclogoink[#1]{fcgray}}
+\newcommand{\fclogoinv}[1][1]{\fclogoink[#1]{fclight}}
+\newcommand{\fclogoink}[2][1]{%
+  \begin{tikzpicture}[scale=#1, every node/.style={transform shape}]
+    \draw[#2, line width=1.1pt, line cap=round] (-1.95,-0.8) -- (1.95,-0.8);
+    \draw[#2, line width=1.1pt, line cap=round] (-1.95,-0.8) -- (-1.95,1.45);
+    % Kaplan--Meier staircase of the population
+    \draw[#2, line width=1.3pt, line join=round]
+      (-1.95,1.45) -| (-1.55,1.18) -| (-1.15,0.86) -| (-0.75,0.62) -| (-0.3,0.42) -| (0.25,0.22) -| (0.85,0.05) -| (1.5,-0.1) -- (1.85,-0.1);
+    % three local Weibull survival curves: S(t)=exp(-(t/theta)^beta)
+    \draw[fcverm, line width=2.4pt, line cap=round, smooth, domain=0:3.7, samples=40]
+      plot ({-1.95+\x}, {-0.8+2.25*exp(-(\x/0.9)^0.8)});
+    \draw[fcblue, line width=2.4pt, line cap=round, smooth, domain=0:3.7, samples=40]
+      plot ({-1.95+\x}, {-0.8+2.25*exp(-(\x/1.9)^2)});
+    \draw[fcgreen, line width=2.4pt, line cap=round, smooth, domain=0:3.7, samples=40]
+      plot ({-1.95+\x}, {-0.8+2.25*exp(-(\x/3.0)^4.5)});
+    \fill[#2] (-1.95,1.45) circle (0.12);
+  \end{tikzpicture}}

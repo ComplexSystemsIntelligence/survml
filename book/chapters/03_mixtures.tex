@@ -1,0 +1,135 @@
+\chapter{Mixtures of local survival models}\label{ch:mixture}
+\begin{roadmap}
+Populations are rarely homogeneous: they consist of groups with different survival dynamics, and the groups are defined by the values of the explanatory variables. This chapter presents the integrated survival analysis and expectation--maximization-based clustering of Csal\'odi, Bagyura and Abonyi \cite{csalodi2021mixture}: a mixture of local Weibull models whose operating regions are Gaussian in the continuous variables and categorical in the discrete ones, estimated by EM and read as Takagi--Sugeno fuzzy rules. We first motivate the model, then derive its likelihood --- extended to censored data --- and the EM algorithm, discuss the choice of the number of clusters and the validation of the local models, and finally apply it to simulated data with a known truth and to 2982 breast cancer patients.
+\end{roadmap}
+
+\section{Heterogeneous populations}\label{sec:mix:motivation}
+
+The Kaplan--Meier estimator handles explanatory variables by stratification, which is natural for a few categories and arbitrary for continuous variables: every cut point is a decision, and the strata multiply. The Cox model handles both kinds of variables, but in one global form: every covariate multiplies the hazard by the same factor at every time. A population that consists of groups with different dynamics --- students who leave in the first semester and students who stay until the end, batteries that fail early and batteries that wear out slowly --- violates this assumption, and the violation is not a nuisance to be tested away but the structure to be discovered.
+
+A \emph{mixture of local models} describes such a population directly \cite{mclachlan2000}. Each local model has its own survival function and its own operating region in the variable space; the regions overlap softly, and a subject belongs to every local model with a probability. The idea of partitioning the input space and attaching a simple model to every part is the core of cluster-weighted modelling \cite{gershenfeld1999} and of the identification of Takagi--Sugeno fuzzy models by fuzzy clustering \cite{takagi1985,abonyi2002}. Csal\'odi et al.\ brought it to survival analysis, with the local survival times as part of the similarity that defines the clusters \cite{csalodi2021mixture,csalodi2021covid}: two subjects are similar if their covariates \emph{and} their survival are similar. Deep survival machines follow a related idea with neural networks as gates \cite{nagpal2021}; the Gaussian gates used here keep the model interpretable.
+
+\section{The model}\label{sec:mix:model}
+
+Let every subject be described by its survival time $t$, its event indicator $\delta$, a vector of continuous variables $\vx^c\in\R^{N_c}$ and a vector of discrete variables $\vx^d$ with $N_d$ components. The joint density is a mixture of $M$ components,
+\begin{equation}\label{eq:mix:joint}
+p(t,\vx^c,\vx^d)=\sum_{j=1}^{M}p(t\mid j)\,p(\vx^c\mid j)\,p(\vx^d\mid j)\,p(j),
+\end{equation}
+where $p(j)=\omega_j$ is the weight of cluster $j$ ($\sum_j\omega_j=1$) and the three factors are assumed to be independent within a cluster. The \emph{survival factor} is a Weibull model with scale $\theta_j$ and shape $\beta_j$; for censored data the density is replaced by the likelihood contribution of \cref{sec:found:ml},
+\begin{equation}\label{eq:mix:time}
+p(t\mid j)=f_j(t)^{\delta}\,S_j(t)^{1-\delta},\qquad S_j(t)=\exp\bigl[-(t/\theta_j)^{\beta_j}\bigr].
+\end{equation}
+The original method of the thesis \cite{csalodi2024thesis} uses the density $f_j(t)$ for every subject; \eqref{eq:mix:time} is its generalization to censored samples (new in \code{survml}) and reduces to it when $\delta\equiv1$. The family is interchangeable: \code{distribution="lognormal"}, \code{"loglogistic"} or \code{"exponential"} replace the Weibull factor.
+
+The \emph{continuous gate} is a multivariate Gaussian with centre $\vv_j$ and covariance $\mF_j$,
+\begin{equation}\label{eq:mix:gauss}
+p(\vx^c\mid j)=\frac{1}{(2\pi)^{N_c/2}\abs{\mF_j}^{1/2}}\exp\Bigl[-\tfrac12(\vx^c-\vv_j)\T\mF_j^{-1}(\vx^c-\vv_j)\Bigr],
+\end{equation}
+which defines the operating region of the local model in the space of the continuous variables. The \emph{discrete gate} treats the discrete variables as independent categorical variables,
+\begin{equation}\label{eq:mix:disc}
+p(\vx^d\mid j)=\prod_{q=1}^{N_d}p(x^d_q\mid j).
+\end{equation}
+
+\paragraph{Fuzzy rules.} When $\mF_j$ is diagonal, the Gaussian factorizes into one-dimensional membership functions
+\begin{equation}\label{eq:mix:mf}
+A_{j,i}(x^c_i)=\exp\Bigl[-\frac12\frac{(x^c_i-v_{j,i})^2}{\sigma^2_{j,i}}\Bigr],
+\end{equation}
+and every cluster becomes a Takagi--Sugeno fuzzy rule \cite{takagi1985}
+\[
+r_j:\ \text{if } x^c_1 \text{ is } A_{j,1} \text{ and}\dots\text{and } x^c_{N_c} \text{ is } A_{j,N_c}\ \text{then } S(t)=\exp\bigl[-(t/\theta_j)^{\beta_j}\bigr]\quad[\omega_j],
+\]
+whose consequent is a whole survival function. With a full covariance the rule is the projection of the cluster on the axes; it neglects the correlations but remains a faithful summary of the location and width of the operating region \cite{abonyi2002}. The membership functions also categorize the continuous variables: the range of age in which the local model of the young, high-risk patients operates is a data-driven category, not a chosen cut point.
+
+\section{Estimation by expectation--maximization}\label{sec:mix:em}
+
+The parameters $\vTheta=\{\omega_j,\theta_j,\beta_j,\vv_j,\mF_j,p(x^d_q=z\mid j)\}$ maximize the log-likelihood
+\begin{equation}\label{eq:mix:loglik}
+\ell(\vTheta)=\sum_{n=1}^{N}\log\sum_{j=1}^{M}p(t_n\mid j)\,p(\vx^c_n\mid j)\,p(\vx^d_n\mid j)\,\omega_j .
+\end{equation}
+The cluster labels are missing data, and the EM algorithm \cite{dempster1977} alternates two steps. The \textbf{E-step} computes the posterior membership of every subject in every cluster,
+\begin{equation}\label{eq:mix:estep}
+p(j\mid t_n,\vx_n)=\frac{p(t_n\mid j)\,p(\vx^c_n\mid j)\,p(\vx^d_n\mid j)\,\omega_j}{\sum_{l}p(t_n\mid l)\,p(\vx^c_n\mid l)\,p(\vx^d_n\mid l)\,\omega_l},
+\end{equation}
+a soft clustering by the similarity of survival and covariates. The \textbf{M-step} maximizes the expected complete-data log-likelihood with these memberships as weights $r_{nj}=p(j\mid t_n,\vx_n)$:
+\begin{equation}\label{eq:mix:mstep}
+\omega_j=\frac1N\sum_n r_{nj},\qquad
+\vv_j=\frac{\sum_n r_{nj}\vx^c_n}{\sum_n r_{nj}},\qquad
+\mF_j=\frac{\sum_n r_{nj}(\vx^c_n-\vv_j)(\vx^c_n-\vv_j)\T}{\sum_n r_{nj}},
+\end{equation}
+the categorical probabilities are the weighted relative frequencies $p(x^d_q=z\mid j)=\sum_n r_{nj}\mathbb 1\{x^d_{n,q}=z\}/\sum_n r_{nj}$ --- equivalent to the Bayes-rule form of the original paper \cite{csalodi2021mixture} --- and the Weibull parameters solve the weighted equations \eqref{eq:found:weibull-ml} with $r_n=r_{nj}$. Every step increases \eqref{eq:mix:loglik}; the iteration stops when the relative change falls below a tolerance.
+
+Two practical details matter. EM finds a local maximum, so \code{survml} starts from several initial partitions (k-means on the standardized $[\log t,\vx^c,\vx^d]$ with random seeds) and keeps the best solution. And a Gaussian can collapse onto a group of identical values --- a variable with many zeros, such as a hormone receptor below the detection limit --- which drives the likelihood to infinity; a floor on the variances, \code{reg\_covar} times the variance of each variable, prevents it.
+
+\begin{algobox}{Cluster-weighted mixture of local survival models}{mix}
+\KwIn{times $t_n$, events $\delta_n$, continuous $\vx^c_n$, discrete $\vx^d_n$; number of clusters $M$}
+\KwOut{weights $\omega_j$, local survival models $(\theta_j,\beta_j)$, gates $(\vv_j,\mF_j)$ and $p(x^d_q\mid j)$, memberships $r_{nj}$}
+initialize the memberships $r_{nj}$ by k-means on $[\log t,\vx^c,\vx^d]$\;
+\Repeat{the relative change of $\ell$ is below the tolerance}{
+  \tcp{M-step}
+  $\omega_j\leftarrow\frac1N\sum_n r_{nj}$; $\vv_j,\mF_j\leftarrow$ weighted mean and covariance \eqref{eq:mix:mstep} (plus the floor)\;
+  $p(x^d_q=z\mid j)\leftarrow$ weighted relative frequencies\;
+  $\beta_j\leftarrow$ root of the weighted score equation \eqref{eq:found:weibull-ml}; $\theta_j\leftarrow$ closed form\;
+  \tcp{E-step}
+  $r_{nj}\leftarrow p(j\mid t_n,\vx_n)$ by \eqref{eq:mix:estep}; $\ell\leftarrow$ \eqref{eq:mix:loglik}\;
+}
+repeat from several initial partitions and keep the largest $\ell$\;
+\end{algobox}
+
+\section{Number of clusters and validation}\label{sec:mix:select}
+
+The number of clusters is chosen by information criteria \cite{akaike1974,schwarz1978},
+\begin{equation}\label{eq:mix:ic}
+\mathrm{AIC}=2K-2\ell,\qquad \mathrm{BIC}=K\log N-2\ell,
+\end{equation}
+where $K$ is the number of free parameters: $M-1$ weights, $2M$ survival parameters, $MN_c$ centres, $MN_c(N_c+1)/2$ covariance elements ($MN_c$ for diagonal covariances) and $M\sum_q(L_q-1)$ categorical probabilities for discrete variables with $L_q$ levels. (The thesis counts the full $N_c\times N_c$ matrices and all level probabilities; the free-parameter count is the one that the asymptotic theory of the criteria requires.) BIC penalizes complexity more and is consistent; AIC tends to choose more clusters. \code{select\_n\_components} fits a range of models and returns the table and the best model. When the criteria keep decreasing --- as they do in large, genuinely heterogeneous samples --- the gain per added cluster is the better guide: a cluster that improves BIC by less than the previous ones adds detail, not structure.
+
+The local models are \emph{validated} against the data with the membership-weighted Kaplan--Meier curves: the Kaplan--Meier estimator with weights $r_{nj}$ is the empirical survival of cluster $j$, and a local Weibull model that departs from it is a poor description of its cluster. For a validation sample the same comparison uses the memberships predicted for the new subjects. For prediction without an observed time, only the gates are available:
+\begin{equation}\label{eq:mix:predict}
+p(j\mid\vx)=\frac{p(\vx^c\mid j)\,p(\vx^d\mid j)\,\omega_j}{\sum_l p(\vx^c\mid l)\,p(\vx^d\mid l)\,\omega_l},\qquad
+S(t\mid\vx)=\sum_j p(j\mid\vx)\,S_j(t).
+\end{equation}
+
+\begin{summarybox}{Mixtures of local survival models}
+The population is a mixture of local models, each with a Weibull survival function and a Gaussian--categorical operating region. EM alternates memberships \eqref{eq:mix:estep} and weighted estimates: weighted means and covariances of the variables, weighted level frequencies, and the weighted censored Weibull fit, a one-dimensional root and a closed form. The clusters are chosen by BIC or AIC, validated by membership-weighted Kaplan--Meier curves, read as fuzzy rules with survival consequents, and used for prediction through the gate \eqref{eq:mix:predict}.
+\end{summarybox}
+
+\section{Recovering known clusters}\label{sec:mix:synthetic}
+
+Three groups of 1500 simulated subjects differ in their Weibull survival (scales 2, 6 and 15, shapes 0.8, 2 and 4), in two Gaussian variables and in a categorical variable that agrees with the group in 80\,\% of the cases; uniform censoring hides a quarter of the times.
+
+\pysnippet{examples/02_mixtures/plot_01_synthetic_mixture.py}{fit}
+
+BIC is smallest at three clusters (15\,153, against 16\,587 for two and 15\,198 for four); AIC barely distinguishes three, four and five clusters. The estimated local models have scales 1.98, 5.75, 15.76 and shapes 0.80, 1.80, 4.15, and the hard labels agree with the true groups for 98.9\,\% of the subjects. \Cref{fig:mix:synthetic} shows that the local Weibull curves follow the membership-weighted Kaplan--Meier curves closely; the population curve, the weighted sum of the local ones, is a shape that no single Weibull distribution could produce.
+
+\exfig[0.85\textwidth]{02_mixtures/plot_01_synthetic_mixture_1}[Local models of the simulated mixture]{Local Weibull models (solid) and membership-weighted Kaplan--Meier curves (dashed) of three simulated clusters; the dotted curve is the population survival of the mixture.}{mix:synthetic}
+
+\section{Breast cancer patients}\label{sec:mix:rotterdam}
+
+The Rotterdam tumour bank contains 2982 patients operated for primary breast cancer between 1978 and 1993 \cite{royston2013rotterdam}. The outcome is relapse-free survival (recurrence or death, whichever comes first, in years); 1713 events were observed. The continuous variables are age and the logarithms of the progesterone and oestrogen receptor levels; the discrete ones are tumour grade, tumour size, the number of positive lymph nodes (0, 1--3, 4 or more), chemotherapy and hormonal therapy.
+
+\pysnippet{examples/02_mixtures/plot_02_rotterdam_mixture.py}{data}
+
+A fifth of the patients have no detectable progesterone receptor ($\log(1+\text{pgr})=0$); the variance floor \code{reg\_covar=0.02} keeps a Gaussian from collapsing onto this point mass. Both criteria decrease up to six clusters, but the improvement of BIC drops from 1896, 1340 and 651 for the second, third and fourth clusters to 185 and 202 for the fifth and sixth. Four clusters capture the structure; more clusters split it.
+
+\pysnippet{examples/02_mixtures/plot_02_rotterdam_mixture.py}{fit}
+
+The four local models have a clear clinical reading (\cref{fig:mix:rotterdam}):
+\begin{itemize}
+\item a node-negative, low-risk group with high progesterone receptor levels (33\,\% of the patients, median relapse-free survival 10.1 years, almost no chemotherapy and small tumours);
+\item a node-negative group with low receptor levels (20\,\%, median 10.0 years but a decreasing hazard, shape 0.93);
+\item young, node-positive patients treated with chemotherapy (19\,\%, mean age 45, median 6.7 years);
+\item older node-positive patients with larger tumours, mostly without chemotherapy (27\,\%, mean age 64, 65\,\% with four or more positive nodes, median 3.3 years).
+\end{itemize}
+The shapes of the two node-positive clusters are close to one (0.98--0.99): their hazard is nearly constant, while the low-risk, high-receptor cluster has an increasing hazard (1.19), a late risk of recurrence that a proportional hazards model with the same covariates could not represent. The membership-weighted Kaplan--Meier curves validate the local models, and the membership functions (\cref{fig:mix:memberships}) show the operating regions: the young chemotherapy group is narrow in age, the low-receptor group is defined by the progesterone receptor.
+
+\exfig[0.85\textwidth]{02_mixtures/plot_02_rotterdam_mixture_1}[Local models of the Rotterdam patients]{Four local Weibull models of relapse-free survival of 2982 breast cancer patients (solid) and the membership-weighted Kaplan--Meier curves of the clusters (dashed).}{mix:rotterdam}
+
+\exfig{02_mixtures/plot_02_rotterdam_mixture_2}[Membership functions of the Rotterdam clusters]{Gaussian membership functions of the continuous variables: the antecedents of the four fuzzy rules. Colours as in \cref{fig:mix:rotterdam}.}{mix:memberships}
+
+For a new patient without an observed time the gate \eqref{eq:mix:predict} gives the cluster probabilities and the mixture survival; the last lines of the example print them for three patients.
+
+\begin{hintbox}{Practical hints}
+Transform skewed variables (logarithms of laboratory values) before clustering, and pass count variables with many zeros as discrete. Use several restarts (\code{n\_init}); compare BIC with the gain per cluster. Always look at the weighted Kaplan--Meier validation: a local model that misses its cluster suggests another distribution family (\code{distribution=}). The clusters describe differences, not causes; a causal reading needs a design that supports it.
+\end{hintbox}
+
+The same algorithm was used to study student dropout by the first-semester grades and the admission scores, the remaining useful life of lithium-ion batteries, the survival of prostate cancer patients by age, haemoglobin and treatment \cite{csalodi2021mixture} and the COVID-19 mortality of countries by economic, urban and health indicators \cite{csalodi2021covid}; in the last study the fuzzy rules showed how the local Weibull models of mortality depend on economic development.

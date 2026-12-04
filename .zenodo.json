@@ -1,0 +1,75 @@
+{
+  "title": "survml: integrated survival analysis and machine learning in Python",
+  "upload_type": "software",
+  "description": "<p><b>survml</b> implements integrated survival analysis and machine learning algorithms: cluster-weighted mixtures of local Weibull (and other) survival models with Gaussian and categorical gates, fitted by expectation–maximization and read as Takagi–Sugeno fuzzy rules; frequent itemset-based association rules that estimate the cumulative incidence of competing risks for patterns of triggering events; frequent sequences and sequential rules with time-dependent, bootstrap-banded and censoring-aware confidence functions; and Cox-regression-based root-cause analysis of long durations. It adds recent survival methods that have no Python implementation elsewhere — Fine–Gray competing-risks regression, pseudo-observation regression, restricted mean survival time and time lost, mixture cure models, survival stacking and conformal lower prediction bounds with fixed and adaptive cut-offs — on top of weighted Kaplan–Meier, Nelson–Aalen and Aalen–Johansen estimators. Every method is demonstrated on public data.</p><p>The archive contains the source code, the tests, the gallery examples, the Sphinx documentation and the LaTeX source of the companion book <em>Integrated Survival Analysis and Machine Learning in Python: The survml toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/survml. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.",
+  "creators": [
+    {
+      "name": "Csalódi, Róbert",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    }
+  ],
+  "language": "eng",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "survival analysis",
+    "time-to-event",
+    "competing risks",
+    "Weibull mixture",
+    "fuzzy rules",
+    "frequent itemsets",
+    "sequential pattern mining",
+    "Fine-Gray",
+    "pseudo-observations",
+    "cure model",
+    "conformal prediction",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/survml",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "10.18136/PE.2024.893",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/ACCESS.2021.3127576",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/math9050463",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.knosys.2024.111885",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.mex.2023.102535",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/data6120125",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.cie.2020.107026",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

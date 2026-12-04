@@ -1,0 +1,27 @@
+\chapter{survml and other survival software}\label{app:software}
+
+This appendix places \code{survml} among the survival analysis packages for Python and lists the original implementations of the integrated methods, so that published analyses can be reproduced and the right tool can be chosen for each task. The addresses were valid in December 2026.
+
+\section{The original implementations}
+
+The algorithms of \cref{ch:mixture,ch:itemsets,ch:sequences,ch:durations} were developed in MATLAB. The code of the time-dependent frequent sequence mining, with a demonstration on synthesized data, is available at \url{https://github.com/CsalodiR/Time_dependent_sequential_pattern} \cite{csalodi2024kbs}; the sequential rule-based version used the RuleGrowth implementation of the SPMF library \cite{fournier2015rulegrowth,csalodi2024methodsx}. \code{survml} re-implements all methods in Python without these dependencies; the differences --- censoring in the mixture likelihood, the free-parameter count of the information criteria, the weighted subdistribution form and the censoring-aware confidence functions --- are marked ``new'' in the text and in the docstrings, and the original estimators remain available (\code{estimator="support"}, \code{method="sd"}).
+
+\section{Python packages}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\caption{Survival analysis in Python and its relation to \code{survml}.}\label{tab:sw:python}\\
+\toprule Package & Scope and relation to \code{survml}\\\midrule\endfirsthead
+\toprule Package & Scope and relation to \code{survml}\\\midrule\endhead
+\bottomrule\endfoot
+\code{lifelines} \cite{davidsonpilon2019} & Kaplan--Meier, Nelson--Aalen, Aalen--Johansen, parametric and Cox models, log-rank tests. \code{survml} depends on it for the Cox model and reproduces its non-parametric estimators (with weights and delayed entry) to machine precision.\\
+\code{scikit-survival} \cite{polsterl2020} & Cox models with penalties, survival trees and random survival forests \cite{ishwaran2008}, gradient boosting, survival SVMs, cumulative incidence, concordance and Brier score. \code{survml}'s metrics agree with it; its models can be wrapped for \code{ConformalSurvival}.\\
+\code{pycox}, \code{torchsurv}, \code{auton-survival} & Deep survival models, among them Deep Survival Machines \cite{nagpal2021}, a neural relative of the mixtures of \cref{ch:mixture}.\\
+\code{pydts}, \code{hazardous} & Discrete-time competing risks and gradient boosting for competing risks.\\
+\code{survshap}, \code{SurvivalEVAL} & Explanations of survival models and further evaluation measures (D-calibration among them).\\
+\code{survml} & The integrated methods of the book (mixtures with fuzzy rules, itemsets and sequential patterns with competing risks and time-dependent confidences, root-cause analysis of durations) and methods without a Python implementation elsewhere: Fine--Gray regression, pseudo-observation regression, RMST tests and RMTL, mixture cure models with covariates, survival stacking, conformal lower prediction bounds.\\
+\end{longtable}}
+
+\section{R}
+
+The R ecosystem covers several methods of the book: \code{cmprsk} and \code{riskRegression} fit the Fine--Gray model, \code{pseudo} and \code{eventglm} compute pseudo-observations, \code{survRM2} compares restricted means, \code{smcure} and \code{flexsurvcure} fit cure models, and \code{mstate} analyses multi-state models \cite{dewreede2011}. The data sets of the book come from R packages through the Rdatasets collection \cite{rdatasets}.

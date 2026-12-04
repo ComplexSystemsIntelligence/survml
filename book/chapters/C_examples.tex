@@ -1,0 +1,82 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts load public data (or simulate data with a known truth) and explain the method and its result in their comments. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[Classical building blocks]{Classical building blocks}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:found}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_kaplan\_meier.py} & Kaplan--Meier, log-rank and Aalen--Johansen & \ref{fig:found:aj} \\[2pt]
+\end{longtable}}
+
+\section[Mixtures of local survival models]{Mixtures of local survival models and fuzzy rules}
+Folder \code{examples/02\_mixtures/}. The methods are described in \cref{ch:mixture}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_synthetic\_mixture.py} & Cluster-weighted Weibull mixture on simulated data & \ref{fig:mix:synthetic} \\[2pt]
+\code{plot\_02\_rotterdam\_mixture.py} & Local survival models of breast cancer patients (Rotterdam) & \ref{fig:mix:rotterdam} \\[2pt]
+\end{longtable}}
+
+\section[Frequent itemsets and competing risks]{Frequent itemsets and competing risks}
+Folder \code{examples/03\_itemsets/}. The methods are described in \cref{ch:itemsets}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_pbc\_itemsets.py} & Abnormal findings and competing outcomes in liver disease (PBC) & \ref{fig:items:pbc} \\[2pt]
+\code{plot\_02\_oulad\_itemsets.py} & Missed and failed assessments before withdrawal (Open University) & \ref{fig:items:oulad} \\[2pt]
+\end{longtable}}
+
+\section[Sequential patterns with time-dependent confidences]{Sequential patterns with time-dependent confidences}
+Folder \code{examples/04\_sequences/}. The methods are described in \cref{ch:sequences}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_ebmt\_sequences.py} & Time-dependent confidences of patient pathways after transplantation & \ref{fig:seq:ebmt} \\[2pt]
+\code{plot\_02\_pbc\_rules.py} & Sequential rules of abnormal findings (PBC) & \ref{fig:seq:pbcrules} \\[2pt]
+\code{plot\_03\_censoring.py} & Censoring and the confidence of a continuation & \ref{fig:seq:censoring} \\[2pt]
+\end{longtable}}
+
+\section[Competing-risks regression]{Competing-risks regression}
+Folder \code{examples/05\_competing/}. The methods are described in \cref{ch:competing}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_mgus\_fine\_gray.py} & Fine--Gray regression and pseudo-observations (MGUS) & \ref{fig:comp:fg} \\[2pt]
+\end{longtable}}
+
+\section[Beyond the classical toolbox]{Beyond the classical toolbox}
+Folder \code{examples/06\_beyond/}. The methods are described in \cref{ch:beyond}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_rmst.py} & Restricted mean survival time when hazards cross & \ref{fig:beyond:rmst} \\[2pt]
+\code{plot\_02\_cure.py} & A cured fraction after melanoma surgery & \ref{fig:beyond:cure} \\[2pt]
+\code{plot\_03\_stacking.py} & Survival stacking: classifiers as survival models & \ref{fig:beyond:brier} \\[2pt]
+\code{plot\_04\_conformal.py} & Conformal lower bounds of the time to withdrawal (Open University) & \ref{fig:beyond:alphahat} \\[2pt]
+\end{longtable}}
+
+\section[Root causes of long durations]{Root causes of long durations}
+Folder \code{examples/07\_durations/}. The methods are described in \cref{ch:durations}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_capacitor.py} & Root causes of long durations: Cox regression with factors & \ref{fig:dur:capacitor} \\[2pt]
+\end{longtable}}
+

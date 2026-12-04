@@ -1,0 +1,111 @@
+\chapter{Beyond the classical toolbox}\label{ch:beyond}
+\begin{roadmap}
+This chapter collects four recent methods that complete the integrated analyses of the previous chapters and that have no implementation in the established Python packages. The restricted mean survival time summarizes a comparison when hazards are not proportional; mixture cure models separate whether an event happens from when; survival stacking turns any classifier into a survival model; conformal inference wraps any survival model into lower prediction bounds with a coverage guarantee. The chapter closes with the measures that evaluate survival predictions.
+\end{roadmap}
+
+\section{Restricted mean survival time}\label{sec:beyond:rmst}
+
+A hazard ratio summarizes a comparison by one number only when the hazards are proportional. When the curves cross, as in the veterans' trial of \cref{fig:found:km}, it averages effects of opposite sign. The restricted mean survival time,
+\begin{equation}\label{eq:beyond:rmst}
+\RMST(\tau)=\int_0^\tau S(u)\,du=E[\min(T,\tau)],
+\end{equation}
+the mean event-free time within a horizon $\tau$, needs no such assumption and is read in time units \cite{royston2013rmst,uno2014}. Its Kaplan--Meier estimate is the area under the curve, and its variance
+\begin{equation}\label{eq:beyond:rmstvar}
+\widehat{\Var}\,\widehat{\RMST}(\tau)=\sum_{t_f\le\tau}\Bigl[\int_{t_f}^{\tau}\hat S(u)\,du\Bigr]^2\frac{m_f}{N_f(N_f-m_f)}
+\end{equation}
+follows from Greenwood's formula; the test suite checks it against the bootstrap. \code{rmst\_test} compares two groups by the difference and the ratio of their restricted means with Wald intervals; \code{PseudoRegression("rmst", tau=...)} adjusts the comparison for covariates (\cref{sec:comp:pseudo}).
+
+\pysnippet{examples/06_beyond/plot_01_rmst.py}{rmst}
+
+In the veterans' trial the test arm lived 6.3 days less within 90 days, 13.8 days less within 180 days and 6.6 days less within a year than the standard arm (one-year RMST 112 against 119 days, 95\,\% CI of the difference $-45$ to 32 days, $p=0.74$). Adjusted for the Karnofsky performance score and age, the effect of the test treatment on the one-year restricted mean is $-2.9$ days (SE 17.8), while every 10 points of the performance score add 26 days (\cref{fig:beyond:rmst}).
+
+\exfig[0.8\textwidth]{06_beyond/plot_01_rmst_1}[Restricted mean survival time in the veterans' trial]{Kaplan--Meier curves of the veterans' trial; the shaded areas up to the dotted line are the restricted mean survival times within one year.}{beyond:rmst}
+
+\section{Mixture cure models}\label{sec:beyond:cure}
+
+When the follow-up is long enough and the Kaplan--Meier curve levels off above zero, part of the population will never experience the event: cured patients, loyal customers, products that never fail. The mixture cure model \cite{boag1949,farewell1982} writes the population survival as
+\begin{equation}\label{eq:beyond:cure}
+S(t\mid\vz,\vx)=1-\pi(\vz)+\pi(\vz)\,S_u(t\mid\vx),\qquad \pi(\vz)=\frac{1}{1+e^{-\vz\T\vgamma}},
+\end{equation}
+where the \emph{incidence} $\pi(\vz)$ is the probability of being susceptible and the \emph{latency} $S_u$ the survival of the susceptible subjects, here a Weibull proportional hazards model $S_u(t\mid\vx)=\exp[-(t/\theta)^\beta e^{\vx\T\veta}]$ \cite{peng2000,sy2000,amico2018}. The covariates of the two parts may differ: a factor can make the event more likely without making it come sooner. The model is a two-component mixture in the sense of \cref{ch:mixture}, one component with an infinite survival time, and is estimated by the same EM logic. The E-step gives the posterior probability of susceptibility, which is one for an event and
+\begin{equation}\label{eq:beyond:cure-estep}
+w_i=\frac{\pi_i S_u(t_i)}{1-\pi_i+\pi_i S_u(t_i)}
+\end{equation}
+for a censored subject; the M-step fits a logistic regression with the fractional responses $w_i$ and a weighted censored Weibull regression. Standard errors come from the observed information of the marginal likelihood. On simulated data (\code{simulate.make\_cure}) the estimates recover the true incidence and latency parameters within 0.15.
+
+\pysnippet{examples/06_beyond/plot_02_cure.py}{cure}
+
+Of 205 melanoma patients operated in Odense \cite{andersen1993}, 57 died of melanoma during up to 15 years. The cure model estimates that 63\,\% of the patients are cured (\cref{fig:beyond:cure}). Ulceration of the tumour multiplies the odds of susceptibility by 3.4 and, among the susceptible, the hazard by 1.7; tumour thickness acts on both parts (odds ratio 1.10 and hazard ratio 1.12 per mm); men are more likely to be susceptible (odds ratio 1.7).
+
+\exfig[0.8\textwidth]{06_beyond/plot_02_cure_1}[Mixture cure model of melanoma survival]{Kaplan--Meier estimate of melanoma-specific survival and the population survival of the logistic--Weibull mixture cure model; the dashed line is the estimated cure fraction.}{beyond:cure}
+
+\section{Survival stacking}\label{sec:beyond:stacking}
+
+Survival stacking \cite{craig2025,craig2021arxiv} casts a censored survival problem as binary classification (\cref{fig:beyond:stacking}). For every period $(c_{k-1},c_k]$ --- every distinct event time, or quantile intervals of the event times in large samples --- the subjects at risk form a block of rows with their covariates and an encoding of the period; the response is 1 for the subjects who fail in the period and 0 for the others. A classifier fitted to the stacked data estimates the discrete hazard, and
+\begin{equation}\label{eq:beyond:stack}
+\hat h(c_k\mid\vx)=\hat P(y=1\mid\vx,k),\qquad \hat S(c_k\mid\vx)=\prod_{l\le k}\bigl[1-\hat h(c_l\mid\vx)\bigr].
+\end{equation}
+With a one-hot encoding of the periods and logistic regression the time coefficients play the role of the baseline hazard and the model approximates the Cox model; Craig, Zhong and Tibshirani show that the logistic likelihood reduces to the partial likelihood up to a constant when the risk sets are large \cite{craig2025}. With gradient boosting or random forests it becomes a non-linear survival model that keeps the classifier's tools for tuning and interpretation; with coarse periods it is the discrete-time hazard model \cite{tutz2016}.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[x=6mm, y=4.4mm, font=\scriptsize]
+  % original data
+  \node[font=\footnotesize\bfseries, text=fcink] at (2.5,8.2) {subjects};
+  \foreach \y/\t/\d in {7/{$t=2$, event}/1,6/{$t=3$, censored}/0,5/{$t=5$, event}/1} \node[anchor=west] at (0,\y) {\t};
+  \draw[arrow] (5.6,6) -- (7.6,6) node[midway, above, font=\scriptsize]{stack};
+  % stacked
+  \node[font=\footnotesize\bfseries, text=fcink] at (12.5,8.2) {stacked rows};
+  \node at (9,7.3) {subject}; \node at (11.5,7.3) {$\vx$}; \node at (13.5,7.3) {period}; \node at (15.8,7.3) {$y$};
+  \foreach \y/\s/\k/\yy/\c in {6.2/1/1/1/fcverm, 5.2/2/1/0/fcgray, 4.2/3/1/0/fcgray, 3.2/2/2/0/fcgray, 2.2/3/2/0/fcgray, 1.2/3/3/1/fcverm}{
+    \node at (9,\y) {\s}; \node at (11.5,\y) {$\vx_{\s}$}; \node at (13.5,\y) {\k}; \node[text=\c, font=\scriptsize\bfseries] at (15.8,\y) {\yy};}
+  \draw[fcbrand!50] (8,4.7) -- (16.6,4.7); \draw[fcbrand!50] (8,2.7) -- (16.6,2.7);
+  \node[anchor=west, text=fcbrand, align=left] at (16.9,5.2) {risk set of\\period 1};
+  \node[anchor=west, text=fcbrand, align=left] at (16.9,3.2) {period 2};
+  \node[anchor=west, text=fcbrand, align=left] at (16.9,1.2) {period 3};
+  \draw[arrow] (12.5,0.4) -- (12.5,-1.0);
+  \node[block, text width=62mm] at (12.5,-2.2) {any classifier: $\hat h(c_k\mid\vx)=\hat P(y=1\mid\vx,k)$, $\hat S=\prod(1-\hat h)$};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Survival stacking]{Survival stacking. Every period contributes the subjects at risk in it, with their covariates, the period and the indicator of failing in it. Subject 2, censored in period 2, appears in periods 1 and 2 with $y=0$. A classifier fitted to the stacked rows estimates the discrete hazard.}\label{fig:beyond:stacking}
+\end{figure}
+
+\pysnippet{examples/06_beyond/plot_03_stacking.py}{stack}
+
+On the Rotterdam patients (2000 for training, 982 for testing) the stacked logistic regression reaches a Harrell concordance of 0.676, Uno's concordance 0.663 and an integrated Brier score of 0.192 over one to ten years; gradient boosting does not improve on it (0.666, 0.661, 0.194), a reminder that the relations in this cohort are close to log-linear. Both are far better than the Kaplan--Meier curve without covariates (\cref{fig:beyond:brier}).
+
+\exfig[0.8\textwidth]{06_beyond/plot_03_stacking_1}[Brier scores of stacked survival models]{IPCW Brier scores on 982 held-out Rotterdam patients of survival stacking with logistic regression and gradient boosting, and of the Kaplan--Meier curve without covariates.}{beyond:brier}
+
+\section{Conformal lower prediction bounds}\label{sec:beyond:conformal}
+
+A survival curve is a distribution; a decision often needs one number with a guarantee: a time $\hat L(\vx)$ that the subject will survive with probability at least $1-\alpha$. Conformal inference \cite{vovk2005} provides such guarantees for any model, and Cand\`es, Lei and Ren \cite{candes2023} extended it to censored survival times. The setting is \emph{Type I censoring}: the censoring time $C$ of every subject is known in advance --- the end of a study, of a course, of a contract --- also for those who had the event.
+
+\paragraph{Fixed cut-off.} The data are split into a training and a calibration part. For a cut-off $c_0$, a calibration subject with $C_i\ge c_0$ has an observed $T_i\wedge c_0$; the conformity score of the distributional method is $V_i=\alpha-\hat F(T_i\wedge c_0\mid\vx_i)$, where $\hat F$ is the survival model fitted on the training part. Because the calibration subjects with $C\ge c_0$ are a selected sample, their scores get the weights $w(\vx)=1/\hat P(C\ge c_0\mid\vx)$ from a model of the censoring times, and the threshold $\eta(\vx)$ is the $(1-\alpha)$ quantile of the weighted score distribution with an extra mass at $+\infty$ for the test point. The bound is
+\begin{equation}\label{eq:beyond:lpb}
+\hat L(\vx)=\hat F^{-1}\bigl(\alpha-\eta(\vx)\mid\vx\bigr)\wedge c_0 .
+\end{equation}
+It is valid in finite samples when censoring is independent of $(T,\vx)$, and \emph{doubly robust} otherwise: approximately valid if either the censoring model or the survival model is accurate \cite{candes2023}. The cut-off trades bias for information; \code{survml} chooses it on a hold-out part of the training data.
+
+\paragraph{Adaptive cut-offs.} Gui, Hore, Ren and Barber \cite{gui2024} avoid the single cut-off. They calibrate a whole family of candidate bounds, the model quantiles capped by a high quantile of the censoring time, $\hat f_a(\vx)=\min\{\hat q_a(\vx),\hat q^C_{1-\beta}(\vx)\}$, by the weighted miscoverage estimate
+\begin{equation}\label{eq:beyond:alphahat}
+\hat\alpha(a)=\frac{\sum_i\hat w_a(\vx_i)\,\mathbb 1\{T_i<\hat f_a(\vx_i)\le C_i\}}{\sum_i\hat w_a(\vx_i)\,\mathbb 1\{\hat f_a(\vx_i)\le C_i\}},
+\end{equation}
+choose the largest level $\hat a$ whose running maximum $\sup_{a'\le a}\hat\alpha(a')$ stays below $\alpha$, and return $\hat L(\vx)=\hat f_{\hat a}(\vx)$. The guarantee is again doubly robust and asymptotic; with accurate quantiles the bounds are also approximately conditionally valid.
+
+\code{ConformalSurvival} accepts any survival model with \code{fit} and \code{predict\_survival\_function} (survival stacking by default) and estimates $P(C\ge c\mid\vx)$ by distribution regression --- a classifier per quantile of $C$. In ten simulated replicates with covariate-dependent censoring (\code{simulate.make\_type1\_censored}, 2000 training and 3000 test subjects, $\alpha=0.1$) the adaptive bounds covered 90.1\,\% of the true times on average (range 88.2--91.6\,\%), the fixed-cut-off bounds 89.8\,\% (87.3--91.4\,\%).
+
+\pysnippet{examples/06_beyond/plot_04_conformal.py}{conformal}
+
+In module BBB of the Open University (\cref{sec:items:oulad}) every student is censored at the end of the presentation, a date fixed in advance and determined by the presentation, which therefore enters the covariates. The fixed-cut-off bounds cover 92.8\,\% of the test students, with a median bound of 47 days. The adaptive bounds are much longer (median 135 days), but on this data set their coverage among the students who withdrew is only 88.1\,\%, below the target; the miscoverage estimate \eqref{eq:beyond:alphahat} (\cref{fig:beyond:alphahat}) is noisy at the chosen level, and neither the stacked logistic model nor the censoring model is accurate enough for the double robustness to hold. The comparison is instructive: the adaptive method is more efficient, the fixed one more robust, and checking the coverage on held-out data is part of the method.
+
+\exfig[0.7\textwidth]{06_beyond/plot_04_conformal_1}[Miscoverage estimate of the adaptive conformal method]{Weighted miscoverage estimate $\hat\alpha(a)$ of the adaptive conformal method on the calibration students and the chosen level $\hat a$.}{beyond:alphahat}
+
+\exfig[0.6\textwidth]{06_beyond/plot_04_conformal_2}[Adaptive conformal bounds of the time to withdrawal]{Adaptive lower prediction bounds against the observed times of the test students. Red: withdrew before the bound; gray: still registered at the end of the module, which came before the bound.}{beyond:lpb}
+
+\section{Evaluating survival predictions}\label{sec:beyond:metrics}
+
+Survival predictions are evaluated by discrimination and calibration. Harrell's concordance index \cite{harrell1982} is the share of comparable pairs --- the shorter time is an event --- that a risk score orders correctly; Uno's concordance \cite{uno2011} weights the pairs by the inverse probability of censoring so that it does not depend on the censoring distribution. The Brier score at time $t$ is the mean squared difference between the predicted survival probability and the observed status, with inverse-probability-of-censoring weights \cite{graf1999}; its integral over a range of times summarizes a whole curve. D-calibration \cite{haider2020} checks that the predicted survival probabilities at the observed times are uniformly distributed, as they are for calibrated individual curves, and tests it by $\chi^2$. The implementations of \code{survml.metrics} agree with \code{scikit-survival} in the test suite.
+
+\begin{summarybox}{Beyond the classical toolbox}
+The restricted mean survival time compares groups in time units without proportional hazards. Mixture cure models separate the probability of the event from its timing by a logistic and a Weibull part fitted by EM. Survival stacking lets any classifier learn a discrete hazard. Conformal inference turns any survival model into lower bounds with a guaranteed coverage under Type I censoring, with a fixed or adaptive cut-off. Concordance, Brier score and D-calibration evaluate predictions.
+\end{summarybox}

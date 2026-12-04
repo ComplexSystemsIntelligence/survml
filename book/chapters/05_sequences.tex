@@ -1,0 +1,135 @@
+\chapter{Sequential patterns with time-dependent confidences}\label{ch:sequences}
+\begin{roadmap}
+Frequent sequences and sequential rules tell what tends to follow a history of events --- a diagnosis after another, a complication after a transplantation --- but their support and confidence ignore when. This chapter presents the integrated survival analysis and sequential pattern mining of Csal\'odi, Bagyura, Vathy-Fogarassy and Abonyi \cite{csalodi2024kbs,csalodi2024methodsx}, which turns the confidence of a continuation into a function of the elapsed time. We formulate sequence mining with time stamps, derive the time-dependent confidence of a single continuation and of later continuations, extend it to sequential rules between sets of events, and add bootstrap bands and log-rank comparisons. A new estimator handles traces whose observation ended before the continuation could be seen. Case studies on patient pathways after stem cell transplantation and on findings in liver disease close the chapter.
+\end{roadmap}
+
+\section{Traces and frequent sequences}\label{sec:seq:traces}
+
+Let $E=\{e_1,\dots,e_M\}$ be a set of events --- diagnoses, laboratory findings, process steps. A \emph{trace} is the time-ordered list of event--time pairs of one case (a patient, a product),
+\[
+\psi_i=\langle(a_{i,1},\tau_{i,1})\to\dots\to(a_{i,N_i},\tau_{i,N_i})\rangle,\qquad \tau_{i,1}\le\dots\le\tau_{i,N_i},
+\]
+and every trace has an end of observation $\tau_i^{\mathrm{end}}\ge\tau_{i,N_i}$. A sequence $\alpha=\langle\alpha_1\to\dots\to\alpha_b\rangle$ is contained in a trace, $\alpha\preceq\psi_i$, if its events occur in the trace in this order; its support is the share of the traces that contain it,
+\begin{equation}\label{eq:seq:supp}
+\supp(\alpha)=\frac{\abs{\{\psi\in\Psi:\alpha\preceq\psi\}}}{N},
+\end{equation}
+and $\alpha$ is frequent if $\supp(\alpha)\ge\mathit{minsup}$. PrefixSpan \cite{pei2004} grows the frequent sequences depth first from their prefixes; the original studies used CM-SPAM \cite{fournier2014cmspam}, which finds the same patterns. \code{survml} keeps, for every frequent sequence and supporting trace, the \emph{earliest embedding} --- the positions of the first occurrences that realize the sequence --- because the times of these occurrences are what the survival analysis needs.
+
+Splitting a sequence into an antecedent $\alpha^l=\langle\alpha_1\to\dots\to\alpha_l\rangle$ and the next event gives the confidence of the continuation,
+\begin{equation}\label{eq:seq:conf}
+\conf(\alpha^l\to\alpha_{l+1})=P(\alpha_{l+1}\mid\alpha^l)=\frac{\supp(\alpha^l\to\alpha_{l+1})}{\supp(\alpha^l)},
+\end{equation}
+and the chain of continuations the cumulative confidence of the whole sequence, $\conf(\alpha)=\supp(\alpha_1)\prod_{f=1}^{b-1}\conf(\alpha^f\to\alpha_{f+1})$, the probability of following the pattern from its first event.
+
+\section{Confidence as a function of time}\label{sec:seq:timeconf}
+
+A confidence of 0.18 for ``recovery $\to$ relapse'' does not say whether the relapse comes within weeks or years. The time stamps of the earliest embedding give, for every supporting trace, the elapsed time
+\begin{equation}\label{eq:seq:dt}
+\Delta t_i(\alpha^l\to\alpha_{l+1})=\tau_{i,l+1}-\tau_{i,l},
+\end{equation}
+and the survival function of these times, $S(\alpha^l\to\alpha_{l+1},t)=P(\Delta t>t)$, is estimated by Kaplan--Meier. The time-dependent confidence is the probability that the consequent occurs \emph{within} $t$ after the antecedent \cite{csalodi2024kbs}:
+\begin{equation}\label{eq:seq:conft}
+\conf(\alpha^l\to\alpha_{l+1},t)=\bigl[1-S(\alpha^l\to\alpha_{l+1},t)\bigr]\conf(\alpha^l\to\alpha_{l+1}),
+\end{equation}
+a non-decreasing function from 0 to the confidence of the rule. For a later continuation the elapsed time runs from the last antecedent event to the event of interest $\alpha_{l+h}$, and the confidences of the intermediate continuations are chained:
+\begin{equation}\label{eq:seq:conft-h}
+\conf(\alpha^l\to\dots\Rightarrow\alpha_{l+h},t)=\bigl[1-S(\alpha^l\to\dots\Rightarrow\alpha_{l+h},t)\bigr]\prod_{f=l}^{l+h-1}\conf(\alpha^f\to\alpha_{f+1}).
+\end{equation}
+\Cref{fig:seq:scheme} illustrates the definitions on three traces.
+
+\begin{figure}[htbp]\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[x=5.2mm, y=9mm, font=\footnotesize]
+  \foreach \y/\n in {3/1,2/2,1/3} {\draw[fcgray!60, thick] (0,\y) -- (24,\y); \node[anchor=east, text=fcgray] at (-0.3,\y) {trace \n};}
+  % trace 1: A7 B10 C19 D20 E22, end 24
+  \node[i1] at (7,3) {A}; \node[i2] at (10,3) {B}; \node[i3] at (19,3) {C}; \node[i5] at (20.3,3) {D}; \node[i4] at (22,3) {E};
+  % trace 2: A7 B12 C15 E16, end 21
+  \node[i1] at (7,2) {A}; \node[i2] at (12,2) {B}; \node[i3] at (15,2) {C}; \node[i4] at (16.3,2) {E};
+  \draw[fcgray, thick] (21,1.85) -- (21,2.15); \node[text=fcgray, font=\scriptsize, above] at (21,2.1) {end};
+  % trace 3: A1 E2 B3, end 9
+  \node[i1] at (1,1) {A}; \node[i4] at (2.3,1) {E}; \node[i2] at (3.6,1) {B};
+  \draw[fcgray, thick] (9,0.85) -- (9,1.15); \node[text=fcgray, font=\scriptsize, above] at (9,1.1) {end};
+  % elapsed times
+  \draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, fcbrand, thick] (10,3.38) -- node[above, text=fcbrand]{$\Delta t_1=9$} (19,3.38);
+  \draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, fcbrand, thick] (12,2.38) -- node[above, text=fcbrand]{$\Delta t_2=3$} (15,2.38);
+  \draw[{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, fcverm, thick, dashed] (3.6,1.38) -- node[above, text=fcverm, align=center]{censored at 5.4} (9,1.38);
+  \foreach \t in {0,5,...,20} \node[text=fcgray, font=\scriptsize] at (\t,0.4) {\t};
+\end{tikzpicture}
+\end{adjustbox}
+\caption[Elapsed times of a continuation]{Elapsed times of the continuation $\langle A\to B\rangle\to C$. Traces 1 and 2 support $\langle A\to B\to C\rangle$ with delays 9 and 3 after $B$. Trace 3 contains $\langle A\to B\rangle$ but its observation ends 5.4 units after $B$: the published estimator ignores it, the censoring-aware estimator keeps it in the risk set until its end.}\label{fig:seq:scheme}
+\end{figure}
+
+\section{Censored continuations (new)}\label{sec:seq:censoring}
+
+Equation \eqref{eq:seq:conft} uses the supporting traces only. A trace that contains the antecedent but whose observation ends before the consequent occurs counts against the rule in its confidence --- as if the consequent could never come --- although it may simply not have happened \emph{yet}. In a cohort with staggered entry, where recent cases are followed for a short time, the confidence and with it the whole curve is biased downwards. The original papers point out that censored samples call for a cumulative incidence estimate \cite{csalodi2024kbs}; \code{survml} makes this the default (\code{estimator="censored"}). Every trace that contains the antecedent enters a risk set at the time of its last antecedent event; the consequent is the event of interest; the end of observation censors; events listed as \code{terminal} (death) compete. The time-dependent confidence is the Aalen--Johansen cumulative incidence of the consequent,
+\begin{equation}\label{eq:seq:cif}
+\conf(\alpha^l\to\alpha_{l+1},t)=\widehat{\CIF}_{\alpha_{l+1}}(t\mid\alpha^l).
+\end{equation}
+With complete follow-up and no terminal events this is exactly \eqref{eq:seq:conft}: the Kaplan--Meier estimate among all antecedent traces, of which a share $\conf$ ever reach the consequent, equals the confidence times the distribution of the delays. \Cref{fig:seq:censoring} shows the difference on simulated traces in which every trace is observed for 5 to 40 time units: the support-based curve levels off at 0.56, the censoring-aware one follows the true curve to its limit 0.6.
+
+\exfig[0.8\textwidth]{04_sequences/plot_03_censoring_1}[Censoring and the confidence of a continuation]{Time-dependent confidence of $A\to B$ in simulated traces with a true confidence of 0.6 and exponential delays, observed for 5 to 40 time units. The support-based estimator \eqref{eq:seq:conft} is biased downwards by the traces whose observation ended too early; the censoring-aware estimator \eqref{eq:seq:cif} recovers the truth (dotted). Bands: 95\,\% bootstrap percentiles.}{seq:censoring}
+
+\section{Sequential rules between sets of events}\label{sec:seq:rules}
+
+When the vocabulary is large and the events are poorly distributed --- 1719 distinct codes in the hospital records of the original study --- the exact order of the antecedent events matters less than their joint presence. A \emph{sequential rule} $X\Rightarrow Y$ between disjoint sets of events states that if all events of $X$ occur, in any order, all events of $Y$ follow, in any order \cite{fournier2015rulegrowth}. A trace supports it if
+\begin{equation}\label{eq:seq:rule}
+X,Y\subseteq\psi_i\quad\text{and}\quad\max_{(x,\tau)\in X}\tau<\min_{(y,\tau)\in Y}\tau,
+\end{equation}
+with support and confidence $\conf(X\Rightarrow Y)=\supp(X\Rightarrow Y)/\supp(X)$. The elapsed time runs from the completion of the antecedent to the completion of the consequent, $\Delta t_i(X\Rightarrow Y)=\max_{Y}\tau-\max_{X}\tau$, and the time-dependent support and confidence follow as before \cite{csalodi2024methodsx}:
+\begin{equation}\label{eq:seq:rulet}
+\begin{aligned}
+\supp(X\Rightarrow Y,t)&=\bigl[1-S(X\Rightarrow Y,t)\bigr]\supp(X\Rightarrow Y),\\
+\conf(X\Rightarrow Y,t)&=\bigl[1-S(X\Rightarrow Y,t)\bigr]\conf(X\Rightarrow Y).
+\end{aligned}
+\end{equation}
+Support is anti-monotone in both sides of a rule, so \code{survml} grows antecedents and consequents level-wise with pruning, as RuleGrowth does \cite{fournier2015rulegrowth}; the censoring-aware estimator applies unchanged.
+
+\paragraph{Prediction.} For a case with a set of present events, every rule whose antecedent is contained in it predicts its consequent; consequents already present are dropped, and for the same consequent the rule with the largest antecedent takes precedence, because it uses the most information \cite{csalodi2024methodsx}. The time-dependent confidence at a horizon --- five years, one year --- ranks the predictions.
+
+\section{Uncertainty and comparisons}\label{sec:seq:uncertainty}
+
+The uncertainty of a time-dependent confidence has two sources: the identification of the pattern and the estimation of the delay distribution. The bootstrap captures both \cite{csalodi2024kbs}: $N_B$ traces are drawn with replacement $M_B$ times, the confidence function is recomputed on every draw, and the pointwise percentiles form the band (\cref{sec:found:bootstrap}). Whether two continuations of the same antecedent unfold at the same pace, or whether subgroups defined by a case attribute (sex, donor--recipient match) differ in timing, is tested by the log-rank test of \cref{sec:found:logrank}; with several comparisons the p-values are adjusted.
+
+\begin{algobox}{Time-dependent confidences of sequential patterns}{seq}
+\KwIn{event log (case, event, time), ends of observation, $\mathit{minsup}$, terminal events}
+\KwOut{rules with support and confidence; confidence functions with bootstrap bands}
+build the traces and mine the frequent sequences with their earliest embeddings (or the sequential rules)\;
+\ForEach{rule $\alpha^l\to\alpha_{l+1}$ (or $X\Rightarrow Y$)}{
+  collect the elapsed times of the supporting traces \eqref{eq:seq:dt}\;
+  \eIf{estimator = support}{$\conf(t)\leftarrow[1-\hat S(t)]\conf$ \eqref{eq:seq:conft}}
+  {risk set: all antecedent traces from their last antecedent event; consequent = event, end = censoring, terminal = competing; $\conf(t)\leftarrow\widehat{\CIF}(t)$ \eqref{eq:seq:cif}}
+}
+repeat on $M_B$ bootstrap samples of the traces; percentiles give the bands\;
+\end{algobox}
+
+\begin{summarybox}{Time-dependent confidences}
+The earliest embedding of a frequent sequence gives the delays of its continuations; their Kaplan--Meier curve times the rule confidence is the probability that the consequent follows within $t$. Later continuations chain the confidences; sequential rules do the same for sets of events. Treating the antecedent traces as a risk set, with the end of observation as censoring and terminal events as competing risks, removes the bias of short follow-up. Bootstrap bands and log-rank tests quantify uncertainty and differences.
+\end{summarybox}
+
+\section{Pathways after stem cell transplantation}\label{sec:seq:ebmt}
+
+The European Society for Blood and Marrow Transplantation data follow 2279 patients after allogeneic transplantation through platelet recovery, acute graft-versus-host disease (aGvHD), relapse and death \cite{dewreede2011}; 1218 patients recovered, 1134 had aGvHD, 370 relapsed and 838 died. These are 1947 traces of one to four events and 332 empty traces of patients with no recorded event, which count in the supports but contain no pattern.
+
+\pysnippet{examples/04_sequences/plot_01_ebmt_sequences.py}{fit}
+
+The 12 continuations are dominated by death: 82\,\% of the patients with a relapse died afterwards (median delay 92 days), and 42\,\% of those with aGvHD. A relapse followed recovery in 18\,\% and aGvHD in 14\,\% of the cases, but slowly: the median delay was 217 and 240 days. \Cref{fig:seq:ebmt} shows the confidence functions of these continuations with bootstrap bands. Within one year after recovery 13\,\% of the patients relapsed (95\,\% band 0.11--0.15), within 2000 days 19\,\% (0.17--0.21). For relapse $\to$ death the support-based curve reaches 0.82 at 2000 days and the censoring-aware one 0.93: many relapsed patients were still alive when their follow-up ended, and treating them as survivors forever understates the lethality of a relapse.
+
+\exfig[0.85\textwidth]{04_sequences/plot_01_ebmt_sequences_1}[Confidence functions of relapse after transplantation]{Time-dependent confidence of relapse after platelet recovery and after acute GvHD in 2279 transplanted patients, with 95\,\% bootstrap bands (censoring-aware estimator), and the support-based estimate for recovery $\to$ relapse.}{seq:ebmt}
+
+\pysnippet{examples/04_sequences/plot_01_ebmt_sequences.py}{curves}
+
+A donor--recipient gender mismatch does not change the timing of relapse after recovery (log-rank $\chi^2=0.18$, $p=0.67$). For a patient who recovered and then developed aGvHD, the longest matching antecedent predicts death with a confidence of 0.40 and a one-year confidence of 0.26.
+
+\section{Sequential rules of abnormal findings}\label{sec:seq:pbc}
+
+The PBC visits of \cref{sec:items:pbc} give an event log of the first recording of each abnormal finding, followed by death or transplantation. With a minimum support of 5\,\%, a minimum confidence of 20\,\%, at most two antecedent events and one consequent, 153 sequential rules are found; the strongest lead to death, with ascites in the antecedent (confidence 0.72--0.75, median delay about a year).
+
+\pysnippet{examples/04_sequences/plot_02_pbc_rules.py}{fit}
+
+For a patient with high bilirubin and hepatomegaly the rules predict death with a confidence of 0.66 and a five-year confidence of 0.57, followed by oedema (0.30 within five years) and prolonged prothrombin time (0.27). \Cref{fig:seq:pbcrules} lists the strongest rules to death.
+
+\exfig[0.8\textwidth]{04_sequences/plot_02_pbc_rules_1}[Sequential rules of abnormal findings to death]{The strongest sequential rules from abnormal findings to death in primary biliary cholangitis (confidence).}{seq:pbcrules}
+
+\begin{hintbox}{Practical hints}
+Convert time stamps to numbers (days since the first event) and give every case its end of observation; without it the end is the last event, and the censoring-aware estimator becomes the support-based one. Declare the events that end a trace (death) as \code{terminal}. Events recorded at the same visit are simultaneous: with \code{strict=True} they never follow each other. Bootstrap bands need a fixed time grid; a few hundred draws suffice for 95\,\% bands.
+\end{hintbox}

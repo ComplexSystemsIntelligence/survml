@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{1.0}
+\newcommand{\fcdate}{December 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Integrated Survival Analysis and Machine Learning in Python},pdfauthor={R\'obert Csal\'odi, J\'anos Abonyi},pdfsubject={The survml toolbox},pdfkeywords={survival analysis, competing risks, Weibull mixture, expectation maximization, fuzzy rules, frequent itemsets, sequential pattern mining, Fine-Gray, pseudo-observations, cure model, survival stacking, conformal prediction, Python}}
+\begin{document}
+\pagenumbering{alph}
+\IfFileExists{cover/cover.pdf}{\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}\cleardoublepage}{}
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\input{chapters/01_introduction}
+\input{chapters/02_foundations}
+\input{chapters/03_mixtures}
+\input{chapters/04_itemsets}
+\input{chapters/05_sequences}
+\input{chapters/06_competing}
+\input{chapters/07_beyond}
+\input{chapters/08_durations}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_software}
+\input{chapters/C_examples}
+\backmatter
+\fcbibliography
+% the back cover goes on a left-hand (even) page
+\IfFileExists{cover/cover.pdf}{\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}}{}
+\end{document}
