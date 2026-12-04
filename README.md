@@ -4,7 +4,7 @@
 
 [![tests](https://github.com/ComplexSystemsIntelligence/survml/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/survml/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/survml)
-[![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/survml/book.html)
+[![book](https://img.shields.io/badge/book-web%20%C2%B7%20PDF-D55E00)](https://complexsystemsintelligence.github.io/survml/book/)
 [![PyPI](https://img.shields.io/pypi/v/survml.svg)](https://pypi.org/project/survml/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ComplexSystemsIntelligence/survml/blob/main/notebooks/survml_tour.ipynb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/survml/blob/main/LICENSE)

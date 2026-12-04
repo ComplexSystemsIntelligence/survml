@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Integrated Survival Analysis and Machine Learning in Python</title>
+<meta name="description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<meta name="author" content="Róbert Csalódi, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/survml/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Integrated Survival Analysis and Machine Learning in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/survml/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/survml/book/cover.png" />
+<meta property="og:description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="web.css" />
+<script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Integrated Survival Analysis and Machine Learning in Python</b><small>The survml toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../survml-book.pdf'>PDF</a><a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-integrated-survival-analysis.html'><span class='num'>1</span>Integrated survival analysis</a></li><li><a href='02-classical-building-blocks.html'><span class='num'>2</span>Classical building blocks</a></li><li><a href='03-mixtures-of-local-survival-models.html'><span class='num'>3</span>Mixtures of local survival models</a></li><li><a href='04-frequent-itemsets-and-competing-risks.html'><span class='num'>4</span>Frequent itemsets and competing risks</a></li><li><a href='05-sequential-patterns-with-time-dependent.html'><span class='num'>5</span>Sequential patterns with time-dependent confidences</a></li><li><a href='06-competing-risks-regression.html'><span class='num'>6</span>Competing-risks regression</a></li><li><a href='07-beyond-the-classical-toolbox.html'><span class='num'>7</span>Beyond the classical toolbox</a></li><li><a href='08-root-causes-of-long-durations.html'><span class='num'>8</span>Root causes of long durations</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-survml-and-other-survival-software.html'><span class='num'>B</span>survml and other survival software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='references.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<h1 id="app:api"><span class="header-section-number">A</span> API reference</h1>
+<p>This appendix lists every public class and function of <code>survml</code>, module by module, with the first sentence of its docstring. The lists are generated from the public names of each module by <code>book/build_api_appendix.py</code>, so they are complete by construction; the full signatures, parameters, and attributes are in the online documentation and in the docstrings (<code>help(survml.ClusterWeightedSurvival)</code>). The conventions of the API are described in section <a href="01-integrated-survival-analysis.html#sec:intro:package">1.3</a>; the notation of the docstrings is the one of the chapters.</p>
+<h2 id="survml-top-level-classes-and-functions"><code>survml</code>: Top-level classes and functions</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>KaplanMeier</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Kaplan–Meier product-limit estimator with weights and delayed entry</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>NelsonAalen</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Nelson–Aalen estimator of the cumulative hazard <span class="math inline">\(\hat\Lambda(t)=\sum_{t_f\le t} m_f/N_f\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AalenJohansen</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Aalen–Johansen estimator of the cumulative incidence functions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>logrank_test</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">k-sample log-rank test with optional Fleming–Harrington <span class="math inline">\(G^{\rho,\gamma}\)</span> weights</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pairwise_logrank</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">All pairwise log-rank tests, with Holm’s correction for multiple testing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bootstrap_band</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Percentile bootstrap band of a curve-valued statistic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ClusterWeightedSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Mixture of local parametric survival models with Gaussian and categorical gates</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>select_n_components</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Fit mixtures with several numbers of clusters and compare AIC and BIC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>PeriodItemsetSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Frequent itemsets of triggering events per period, rules to competing outcomes and CIFs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>discrete_cif</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Cumulative incidence of cause from per-period risk sets and event counts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>FrequentSequenceSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Frequent sequence mining with time-dependent confidences of event continuations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SequentialRuleSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Sequential rules <span class="math inline">\(X\Rightarrow Y\)</span> with time-dependent support and confidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>frequent_itemsets</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Apriori on a list of transactions (iterables of hashable items)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>frequent_sequences</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Frequent sequences of single events (PrefixSpan with earliest embeddings)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sequential_rules</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Sequential rules <span class="math inline">\(X\Rightarrow Y\)</span> between unordered event sets</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>build_traces</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Convert an event log (one row per event) into Trace objects</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>DurationRootCause</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Cox-regression analysis of the factors behind long durations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>FineGray</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Fine–Gray proportional subdistribution hazards regression</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>PseudoRegression</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Generalized estimating equations on pseudo-observations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pseudo_observations</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Jackknife pseudo-observations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>rmst</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Kaplan–Meier RMST up to tau and its standard error: (rmst, se)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rmst_test</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Two-sample comparison of RMST: difference and ratio with Wald confidence intervals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>rmtl</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Restricted mean time lost to cause: <span class="math inline">\(\int_0^\tau\widehat{\mathrm{CIF}}_c(u)du\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>MixtureCure</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Logistic–Weibull mixture cure model fitted by EM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>SurvivalStacking</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Discrete-time survival model learned by any probabilistic classifier</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ConformalSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Conformal lower prediction bounds for survival times under Type I censoring</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>CensoringModel</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Distribution regression of a fully observed censoring time: <span class="math inline">\(\hat P(C\ge c\mid\mathbf x)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>concordance_index</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Harrell’s C: pairs with <span class="math inline">\(t_i&lt;t_j\)</span>, <span class="math inline">\(\delta_i=1\)</span>; ties in risk count 1/2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>uno_concordance</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Uno’s IPCW concordance up to tau; the censoring curve is fitted on the training data if given</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>brier_score</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">IPCW Brier score at times</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>integrated_brier_score</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Brier score integrated over times (trapezoidal rule) and divided by the range</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>d_calibration</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">D-calibration test of individual survival curves</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.core-classical-estimators-with-weights"><code>survml.core</code>: Classical estimators with weights</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>KaplanMeier</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Kaplan–Meier product-limit estimator with weights and delayed entry</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>NelsonAalen</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Nelson–Aalen estimator of the cumulative hazard <span class="math inline">\(\hat\Lambda(t)=\sum_{t_f\le t} m_f/N_f\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>AalenJohansen</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Aalen–Johansen estimator of the cumulative incidence functions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>LogRankResult</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Result of logrank_test</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>logrank_test</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">k-sample log-rank test with optional Fleming–Harrington <span class="math inline">\(G^{\rho,\gamma}\)</span> weights</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pairwise_logrank</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">All pairwise log-rank tests, with Holm’s correction for multiple testing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>survival_table</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Risk-set table at the distinct observed times</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>bootstrap_band</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Percentile bootstrap band of a curve-valued statistic</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.distributions-parametric-lifetime-distributions"><code>survml.distributions</code>: Parametric lifetime distributions</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>Lifetime</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Base class: a two-parameter (scale, shape) lifetime distribution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_distribution</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">A distribution object from its name (or the object itself)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>DISTRIBUTIONS</code></td>
+<td style="text-align: left;">constant</td>
+<td style="text-align: left;">dict constant</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.mixture-cluster-weighted-mixtures-of-local-survival-models"><code>survml.mixture</code>: Cluster-weighted mixtures of local survival models</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>ClusterWeightedSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Mixture of local parametric survival models with Gaussian and categorical gates</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>select_n_components</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Fit mixtures with several numbers of clusters and compare AIC and BIC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>FuzzyRule</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">One rule of the fuzzy rule base read from a fitted mixture</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.patterns-frequent-itemsets-frequent-sequences-and-sequential-rules"><code>survml.patterns</code>: Frequent itemsets, frequent sequences and sequential rules</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>frequent_itemsets</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Apriori on a list of transactions (iterables of hashable items)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>frequent_sequences</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Frequent sequences of single events (PrefixSpan with earliest embeddings)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sequential_rules</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Sequential rules <span class="math inline">\(X\Rightarrow Y\)</span> between unordered event sets</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>Trace</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">One case: its events in time order and the end of its observation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>build_traces</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Convert an event log (one row per event) into Trace objects</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.itemsets-itemset-based-association-rules-and-competing-risks"><code>survml.itemsets</code>: Itemset-based association rules and competing risks</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>PeriodItemsetSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Frequent itemsets of triggering events per period, rules to competing outcomes and CIFs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>discrete_cif</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Cumulative incidence of cause from per-period risk sets and event counts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.sequences-time-dependent-confidences-of-sequences-and-sequential-rules"><code>survml.sequences</code>: Time-dependent confidences of sequences and sequential rules</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>FrequentSequenceSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Frequent sequence mining with time-dependent confidences of event continuations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SequentialRuleSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Sequential rules <span class="math inline">\(X\Rightarrow Y\)</span> with time-dependent support and confidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>embed</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Positions of the earliest embedding of seq in trace (None if absent)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.changeover-root-causes-of-long-durations"><code>survml.changeover</code>: Root causes of long durations</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>DurationRootCause</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Cox-regression analysis of the factors behind long durations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.competing-fine-gray-regression"><code>survml.competing</code>: Fine-Gray regression</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>FineGray</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Fine–Gray proportional subdistribution hazards regression</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.pseudo-pseudo-observations"><code>survml.pseudo</code>: Pseudo-observations</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>pseudo_observations</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Jackknife pseudo-observations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>PseudoRegression</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Generalized estimating equations on pseudo-observations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.restricted-restricted-mean-survival-time-and-time-lost"><code>survml.restricted</code>: Restricted mean survival time and time lost</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>rmst</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Kaplan–Meier RMST up to tau and its standard error: (rmst, se)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>rmst_test</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Two-sample comparison of RMST: difference and ratio with Wald confidence intervals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>rmtl</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Restricted mean time lost to cause: <span class="math inline">\(\int_0^\tau\widehat{\mathrm{CIF}}_c(u)du\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>RMSTComparison</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Result of rmst_test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.cure-mixture-cure-models"><code>survml.cure</code>: Mixture cure models</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>MixtureCure</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Logistic–Weibull mixture cure model fitted by EM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.stacking-survival-stacking"><code>survml.stacking</code>: Survival stacking</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>SurvivalStacking</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Discrete-time survival model learned by any probabilistic classifier</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>stack</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Build the stacked (person-period) data set</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.conformal-conformal-lower-prediction-bounds"><code>survml.conformal</code>: Conformal lower prediction bounds</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>CensoringModel</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Distribution regression of a fully observed censoring time: <span class="math inline">\(\hat P(C\ge c\mid\mathbf x)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ConformalSurvival</code></td>
+<td style="text-align: left;">class</td>
+<td style="text-align: left;">Conformal lower prediction bounds for survival times under Type I censoring</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.metrics-performance-measures"><code>survml.metrics</code>: Performance measures</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>concordance_index</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Harrell’s C: pairs with <span class="math inline">\(t_i&lt;t_j\)</span>, <span class="math inline">\(\delta_i=1\)</span>; ties in risk count 1/2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>uno_concordance</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Uno’s IPCW concordance up to tau; the censoring curve is fitted on the training data if given</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>brier_score</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">IPCW Brier score at times</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>integrated_brier_score</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Brier score integrated over times (trapezoidal rule) and divided by the range</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>d_calibration</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">D-calibration test of individual survival curves</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.simulate-simulated-data"><code>survml.simulate</code>: Simulated data</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>make_weibull_mixture</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Mixture of Weibull clusters with Gaussian (x0, x1) and categorical (d0) gates</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>make_period_events</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Subjects with failed items per period and outcomes 1 = dropout, 2 = graduation, 0 = censored</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>make_event_log</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Traces starting with A (70 %) or Q; A continues with B with probability p_b after an exponential delay, B with C; death is terminal; administrative censoring</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>make_competing_risks</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Fine and Gray (1999) design: <span class="math inline">\(F_1(t|x)=1-[1-p(1-e^{-t})]^{\exp(x^\top\beta)}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>make_cure</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Logistic incidence on z, Weibull PH latency on x</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>make_type1_censored</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Log-normal-type times depending on a; censoring times depending on b, observed for all</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.datasets-public-data-sets"><code>survml.datasets</code>: Public data sets</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>data_home</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Folder of the downloaded files: path, $SURVML_DATA or ~/.cache/survml</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fetch</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Download url once into the data folder and verify its SHA-256 (a mismatch warns)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>load_rotterdam</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Rotterdam breast cancer cohort (2982 patients; Royston and Altman, 2013)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>load_veteran</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Veterans’ Administration lung cancer trial (137 patients; Kalbfleisch and Prentice, 1980)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>load_melanoma</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Malignant melanoma after surgery (205 patients, Odense; Andersen et al., 1993)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>load_mgus2</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Monoclonal gammopathy (1384 patients, Mayo Clinic; Kyle et al., 2002)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>load_prostate_survival</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Prostate cancer patients from SEER (14294; Lu-Yao et al., 2009), via the asaur package</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>load_ebmt4</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Patient pathways after allogeneic stem cell transplantation (2279 patients, EBMT; de Wreede et al., 2011)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>load_pbcseq</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Mayo Clinic primary biliary cholangitis, sequential visits (312 patients; Murtaugh et al., 1994)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>load_capacitor</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Accelerated life test of 64 glass capacitors at 4 voltages <span class="math inline">\(\times\)</span> 2 temperatures (Meeker and Escobar, 1998)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>load_oulad</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Open University Learning Analytics Dataset (32 593 registrations, 22 module presentations)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>oulad_withdrawal</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Time to withdrawal of the students who started a module presentation (Type I censoring)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>oulad_periods</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">OULAD as periods of period_days for PeriodItemsetSurvival</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>oulad_event_log</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">OULAD as an event log: assessment results and withdrawal with days since the module start</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pbcseq_periods</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">PBC visits as yearly periods for PeriodItemsetSurvival</td>
+</tr>
+</tbody>
+</table>
+<h2 id="survml.viz-static-visualizations"><code>survml.viz</code>: Static visualizations</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Kind</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_km</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Kaplan–Meier curve with its pointwise confidence band</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_survival_curves</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Several smooth curves on a common time grid (e.g. model predictions)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_cif</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Cumulative incidence functions of an AalenJohansen fit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_mixture</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Local survival models of a ClusterWeightedSurvival with the membership-weighted Kaplan–Meier curves of the training data (validation)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_memberships</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Gaussian membership functions of the continuous variables (fuzzy rule antecedents)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_confidence_function</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Time-dependent confidences (DataFrames of confidence_function) with bootstrap bands</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_rules</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Horizontal bars of the strongest rules</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_forest</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Forest plot of ratios (hazard, subdistribution hazard, odds) with confidence intervals</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_lpb</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Lower prediction bounds against the observed (or true) times</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_miscoverage</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Weighted miscoverage estimate <span class="math inline">\(\alpha\)</span>̂(a) of the adaptive conformal method and the chosen â</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_cure</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Kaplan–Meier curve with the fitted population survival and the cure plateau</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_level_durations</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Median durations of the levels of a factor (from level_durations)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_pattern_cif</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Step plot of period-wise cumulative incidence curves (baseline and pattern segments)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>plot_brier</code></td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">Brier score curves of several models</td>
+</tr>
+</tbody>
+</table>
+<nav class='pager'><a class='prev' href='08-root-causes-of-long-durations.html'><small>Previous</small>Root causes of long durations</a><a class='next' href='b-survml-and-other-survival-software.html'><small>Next</small>survml and other survival software</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#survml-top-level-classes-and-functions'>survml : Top-level classes and functions</a></li><li><a href='#survml.core-classical-estimators-with-weights'>survml.core : Classical estimators with weights</a></li><li><a href='#survml.distributions-parametric-lifetime-distributions'>survml.distributions : Parametric lifetime distributions</a></li><li><a href='#survml.mixture-cluster-weighted-mixtures-of-local-survival-models'>survml.mixture : Cluster-weighted mixtures of local survival models</a></li><li><a href='#survml.patterns-frequent-itemsets-frequent-sequences-and-sequential-rules'>survml.patterns : Frequent itemsets, frequent sequences and sequential rules</a></li><li><a href='#survml.itemsets-itemset-based-association-rules-and-competing-risks'>survml.itemsets : Itemset-based association rules and competing risks</a></li><li><a href='#survml.sequences-time-dependent-confidences-of-sequences-and-sequential-rules'>survml.sequences : Time-dependent confidences of sequences and sequential rules</a></li><li><a href='#survml.changeover-root-causes-of-long-durations'>survml.changeover : Root causes of long durations</a></li><li><a href='#survml.competing-fine-gray-regression'>survml.competing : Fine-Gray regression</a></li><li><a href='#survml.pseudo-pseudo-observations'>survml.pseudo : Pseudo-observations</a></li><li><a href='#survml.restricted-restricted-mean-survival-time-and-time-lost'>survml.restricted : Restricted mean survival time and time lost</a></li><li><a href='#survml.cure-mixture-cure-models'>survml.cure : Mixture cure models</a></li><li><a href='#survml.stacking-survival-stacking'>survml.stacking : Survival stacking</a></li><li><a href='#survml.conformal-conformal-lower-prediction-bounds'>survml.conformal : Conformal lower prediction bounds</a></li><li><a href='#survml.metrics-performance-measures'>survml.metrics : Performance measures</a></li><li><a href='#survml.simulate-simulated-data'>survml.simulate : Simulated data</a></li><li><a href='#survml.datasets-public-data-sets'>survml.datasets : Public data sets</a></li><li><a href='#survml.viz-static-visualizations'>survml.viz : Static visualizations</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Róbert Csalódi, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../survml-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">survml</a> (MIT) · <code>pip install survml</code></footer>
+</body>
+</html>

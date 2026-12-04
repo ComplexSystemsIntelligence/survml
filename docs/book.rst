@@ -13,7 +13,8 @@ It derives every method in one notation, summarizes the algorithms in boxes and
 illustrates each method with the scripts of the
 :doc:`example gallery <auto_examples/index>` on public data, so the book, the
 documentation and the code show the same results. The book is published under
-the CC BY 4.0 license: download the `PDF <survml-book.pdf>`__.
+the CC BY 4.0 license: `read it online <book/index.html>`__ or download the
+`PDF <survml-book.pdf>`__.
 
 Contents
 --------

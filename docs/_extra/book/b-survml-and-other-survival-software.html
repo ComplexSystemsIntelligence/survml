@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B survml and other survival software · Integrated Survival Analysis and Machine Learning in Python</title>
+<meta name="description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<meta name="author" content="Róbert Csalódi, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/survml/book/b-survml-and-other-survival-software.html" />
+<meta property="og:title" content="B survml and other survival software · Integrated Survival Analysis and Machine Learning in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/survml/book/b-survml-and-other-survival-software.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/survml/book/cover.png" />
+<meta property="og:description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="web.css" />
+<script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Integrated Survival Analysis and Machine Learning in Python</b><small>The survml toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../survml-book.pdf'>PDF</a><a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-integrated-survival-analysis.html'><span class='num'>1</span>Integrated survival analysis</a></li><li><a href='02-classical-building-blocks.html'><span class='num'>2</span>Classical building blocks</a></li><li><a href='03-mixtures-of-local-survival-models.html'><span class='num'>3</span>Mixtures of local survival models</a></li><li><a href='04-frequent-itemsets-and-competing-risks.html'><span class='num'>4</span>Frequent itemsets and competing risks</a></li><li><a href='05-sequential-patterns-with-time-dependent.html'><span class='num'>5</span>Sequential patterns with time-dependent confidences</a></li><li><a href='06-competing-risks-regression.html'><span class='num'>6</span>Competing-risks regression</a></li><li><a href='07-beyond-the-classical-toolbox.html'><span class='num'>7</span>Beyond the classical toolbox</a></li><li><a href='08-root-causes-of-long-durations.html'><span class='num'>8</span>Root causes of long durations</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-survml-and-other-survival-software.html'><span class='num'>B</span>survml and other survival software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='references.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<h1 id="app:software"><span class="header-section-number">B</span> survml and other survival software</h1>
+<p>This appendix places <code>survml</code> among the survival analysis packages for Python and lists the original implementations of the integrated methods, so that published analyses can be reproduced and the right tool can be chosen for each task. The addresses were valid in December 2026.</p>
+<h2 id="the-original-implementations">The original implementations</h2>
+<p>The algorithms of chapters <a href="03-mixtures-of-local-survival-models.html#ch:mixture">3</a>, <a href="04-frequent-itemsets-and-competing-risks.html#ch:itemsets">4</a>, <a href="05-sequential-patterns-with-time-dependent.html#ch:sequences">5</a> and <a href="08-root-causes-of-long-durations.html#ch:durations">8</a> were developed in MATLAB. The code of the time-dependent frequent sequence mining, with a demonstration on synthesized data, is available at <a class="uri" href="https://github.com/CsalodiR/Time_dependent_sequential_pattern" target="_blank" rel="noopener">https://github.com/CsalodiR/Time_dependent_sequential_pattern</a> [<a href="references.html#bib-csalodi2024kbs">5</a>]; the sequential rule-based version used the RuleGrowth implementation of the SPMF library [<a href="references.html#bib-fournier2015rulegrowth">49</a>, <a href="references.html#bib-csalodi2024methodsx">6</a>]. <code>survml</code> re-implements all methods in Python without these dependencies; the differences — censoring in the mixture likelihood, the free-parameter count of the information criteria, the weighted subdistribution form and the censoring-aware confidence functions — are marked “new” in the text and in the docstrings, and the original estimators remain available (<code>estimator="support"</code>, <code>method="sd"</code>).</p>
+<h2 id="python-packages">Python packages</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Package</th>
+<th style="text-align: left;">Scope and relation to <code>survml</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>lifelines</code> [<a href="references.html#bib-davidsonpilon2019">22</a>]</td>
+<td style="text-align: left;">Kaplan–Meier, Nelson–Aalen, Aalen–Johansen, parametric and Cox models, log-rank tests. <code>survml</code> depends on it for the Cox model and reproduces its non-parametric estimators (with weights and delayed entry) to machine precision.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>scikit-survival</code> [<a href="references.html#bib-polsterl2020">23</a>]</td>
+<td style="text-align: left;">Cox models with penalties, survival trees and random survival forests [<a href="references.html#bib-ishwaran2008">64</a>], gradient boosting, survival SVMs, cumulative incidence, concordance and Brier score. <code>survml</code>’s metrics agree with it; its models can be wrapped for <code>ConformalSurvival</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>pycox</code>, <code>torchsurv</code>, <code>auton-survival</code></td>
+<td style="text-align: left;">Deep survival models, among them Deep Survival Machines [<a href="references.html#bib-nagpal2021">42</a>], a neural relative of the mixtures of chapter <a href="03-mixtures-of-local-survival-models.html#ch:mixture">3</a>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>pydts</code>, <code>hazardous</code></td>
+<td style="text-align: left;">Discrete-time competing risks and gradient boosting for competing risks.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>survshap</code>, <code>SurvivalEVAL</code></td>
+<td style="text-align: left;">Explanations of survival models and further evaluation measures (D-calibration among them).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>survml</code></td>
+<td style="text-align: left;">The integrated methods of the book (mixtures with fuzzy rules, itemsets and sequential patterns with competing risks and time-dependent confidences, root-cause analysis of durations) and methods without a Python implementation elsewhere: Fine–Gray regression, pseudo-observation regression, RMST tests and RMTL, mixture cure models with covariates, survival stacking, conformal lower prediction bounds.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="r">R</h2>
+<p>The R ecosystem covers several methods of the book: <code>cmprsk</code> and <code>riskRegression</code> fit the Fine–Gray model, <code>pseudo</code> and <code>eventglm</code> compute pseudo-observations, <code>survRM2</code> compares restricted means, <code>smcure</code> and <code>flexsurvcure</code> fit cure models, and <code>mstate</code> analyses multi-state models [<a href="references.html#bib-dewreede2011">27</a>]. The data sets of the book come from R packages through the Rdatasets collection [<a href="references.html#bib-rdatasets">24</a>].</p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#the-original-implementations'>The original implementations</a></li><li><a href='#python-packages'>Python packages</a></li><li><a href='#r'>R</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Róbert Csalódi, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../survml-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">survml</a> (MIT) · <code>pip install survml</code></footer>
+</body>
+</html>

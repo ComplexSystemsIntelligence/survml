@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Integrated survival analysis · Integrated Survival Analysis and Machine Learning in Python</title>
+<meta name="description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<meta name="author" content="Róbert Csalódi, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/survml/book/01-integrated-survival-analysis.html" />
+<meta property="og:title" content="1 Integrated survival analysis · Integrated Survival Analysis and Machine Learning in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/survml/book/01-integrated-survival-analysis.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/survml/book/cover.png" />
+<meta property="og:description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="web.css" />
+<script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Integrated Survival Analysis and Machine Learning in Python</b><small>The survml toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../survml-book.pdf'>PDF</a><a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-integrated-survival-analysis.html'><span class='num'>1</span>Integrated survival analysis</a></li><li><a href='02-classical-building-blocks.html'><span class='num'>2</span>Classical building blocks</a></li><li><a href='03-mixtures-of-local-survival-models.html'><span class='num'>3</span>Mixtures of local survival models</a></li><li><a href='04-frequent-itemsets-and-competing-risks.html'><span class='num'>4</span>Frequent itemsets and competing risks</a></li><li><a href='05-sequential-patterns-with-time-dependent.html'><span class='num'>5</span>Sequential patterns with time-dependent confidences</a></li><li><a href='06-competing-risks-regression.html'><span class='num'>6</span>Competing-risks regression</a></li><li><a href='07-beyond-the-classical-toolbox.html'><span class='num'>7</span>Beyond the classical toolbox</a></li><li><a href='08-root-causes-of-long-durations.html'><span class='num'>8</span>Root causes of long durations</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-survml-and-other-survival-software.html'><span class='num'>B</span>survml and other survival software</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='references.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<h1 data-number="1" id="ch:intro"><span class="header-section-number">1</span> Integrated survival analysis</h1>
+<div class="roadmap">
+<p>This chapter explains why survival analysis and machine learning should be integrated rather than used side by side, gives an overview of the methods of the book and of the <code>survml</code> package that implements them, introduces the public data sets of the case studies and shows a first analysis in a few lines of code.</p>
+</div>
+<h2 data-number="1.1" id="sec:intro:why"><span class="header-section-number">1.1</span> Why integrate?</h2>
+<p>Survival analysis studies the time <span class="math inline">\(T\)</span> until an event and its distribution, described equivalently by the survival function <span class="math inline">\(S(t)=P(T&gt;t)\)</span>, the hazard or the cumulative incidence (chapter <a href="02-classical-building-blocks.html#ch:found">2</a>). Its distinguishing feature is <em>censoring</em>: for some subjects the event has not happened when the observation ends, and their time is known only to exceed the end of follow-up. Discarding them biases every estimate; treating their censoring time as an event time biases it in the other direction. The product-limit estimator of Kaplan and Meier [<a href="references.html#bib-kaplan1958">8</a>] and the proportional hazards model of Cox [<a href="references.html#bib-cox1972">9</a>] solved this problem for the two most common questions — how the survival curve looks, and how covariates shift it — and became the standard tools of medicine, reliability engineering and the social sciences [<a href="references.html#bib-kalbfleisch2002">10</a>, <a href="references.html#bib-klein2003">11</a>, <a href="references.html#bib-andersen1993">12</a>].</p>
+<p>These tools describe a population; they do not discover its structure. A Kaplan–Meier curve stratified by a categorical variable cannot handle continuous variables without arbitrary cut points. A Cox model assumes that every covariate multiplies the hazard by the same factor at all times, an assumption that fails as soon as the population is a mixture of groups with different dynamics. Neither of them looks at the <em>events</em> that precede the outcome: the courses a student fails, the diagnoses that precede a stroke, the order in which complications appear after a transplantation.</p>
+<p>Machine learning offers exactly what is missing: clustering finds the groups, frequent pattern mining finds the event combinations and sequences, classifiers learn non-linear risk functions. Used naively, however, these methods ignore censoring: a cluster algorithm does not know that a short follow-up is not a short life, and the confidence of an association rule does not know that the consequent may still come. The methods of this book integrate the two worlds so that the machine learning model and the survival model are estimated together, and the logic of risk sets and censoring is kept [<a href="references.html#bib-wang2019">13</a>].</p>
+<h2 data-number="1.2" id="sec:intro:overview"><span class="header-section-number">1.2</span> Overview of the methods</h2>
+<p>Figure <a href="01-integrated-survival-analysis.html#fig:intro:map">1.1</a> places the methods of the book on a map. The classical estimators (chapter <a href="02-classical-building-blocks.html#ch:found">2</a>) are the common ground: every integrated algorithm ends in a Kaplan–Meier curve, an Aalen–Johansen cumulative incidence or a parametric likelihood, and <code>survml</code> implements them once, with case weights, so that cluster memberships, bootstrap multiplicities and inverse-probability weights can enter directly.</p>
+<figure id="fig:intro:map">
+<img alt="Figure 1.1. The methods of the book. Each integrated algorithm takes a different kind of data, couples a machine learning model with a survival estimator and re" src="pics/01_introduction-tikz-1.svg"/>
+<figcaption>Figure 1.1. The methods of the book. Each integrated algorithm takes a different kind of data, couples a machine learning model with a survival estimator and returns an interpretable result. All of them rest on the classical estimators of the core, and the methods beyond the classical toolbox complete the analysis of competing risks, restricted means, cured fractions and prediction bounds.</figcaption>
+</figure>
+<h5 data-number="1.2.0.0.1" id="mixtures-of-local-survival-models"><span class="header-section-number">1.2.0.0.1</span> Mixtures of local survival models</h5>
+<p>(chapter <a href="03-mixtures-of-local-survival-models.html#ch:mixture">3</a>). A heterogeneous population is a mixture of homogeneous groups, each with its own Weibull survival and its own region in the space of the explanatory variables. Expectation–maximization estimates both at once; with independent variables every cluster becomes a Takagi–Sugeno fuzzy rule <em>if age is around 45 and the tumour is large, then <span class="math inline">\(S(t)=\exp[-(t/6.7)^{0.99}]\)</span></em>.</p>
+<h5 data-number="1.2.0.0.2" id="frequent-itemsets-and-competing-risks"><span class="header-section-number">1.2.0.0.2</span> Frequent itemsets and competing risks</h5>
+<p>(chapter <a href="04-frequent-itemsets-and-competing-risks.html#ch:itemsets">4</a>). When subjects are followed over periods — semesters, years of follow-up — the triggering events of each period form an itemset. Association rules from frequent itemsets to the competing outcomes give their supports and confidences, and these numbers alone determine the cumulative incidence of an outcome for the subjects that share a pattern of events.</p>
+<h5 data-number="1.2.0.0.3" id="sequential-patterns-with-time-dependent-confidences"><span class="header-section-number">1.2.0.0.3</span> Sequential patterns with time-dependent confidences</h5>
+<p>(chapter <a href="05-sequential-patterns-with-time-dependent.html#ch:sequences">5</a>). A frequent sequence <span class="math inline">\(\langle A\to B\rangle\)</span> with confidence 0.6 says that <span class="math inline">\(B\)</span> follows <span class="math inline">\(A\)</span> in 60 % of the cases, but not when. Survival analysis of the elapsed times turns the confidence into a function of time, with bootstrap bands, log-rank comparisons and, new in this book, an estimator that handles censoring and terminal events.</p>
+<h5 data-number="1.2.0.0.4" id="root-causes-of-long-durations"><span class="header-section-number">1.2.0.0.4</span> Root causes of long durations</h5>
+<p>(chapter <a href="08-root-causes-of-long-durations.html#ch:durations">8</a>). A changeover time is a survival time whose end is the event. Cox regression with the products and operators as factors finds the levels that significantly prolong it.</p>
+<h5 data-number="1.2.0.0.5" id="beyond-the-classical-toolbox"><span class="header-section-number">1.2.0.0.5</span> Beyond the classical toolbox</h5>
+<p>(chapters <a href="06-competing-risks-regression.html#ch:competing">6</a> and <a href="07-beyond-the-classical-toolbox.html#ch:beyond">7</a>). The Fine–Gray model [<a href="references.html#bib-fine1999">14</a>] regresses the cumulative incidence of a competing risk; pseudo-observations [<a href="references.html#bib-andersen2003">15</a>, <a href="references.html#bib-andersen2010">16</a>] make any survival quantity a regression target; the restricted mean survival time [<a href="references.html#bib-royston2013rmst">17</a>] replaces the hazard ratio when hazards cross; mixture cure models [<a href="references.html#bib-amico2018">18</a>] separate whether from when; survival stacking [<a href="references.html#bib-craig2025">19</a>] lets any classifier learn a hazard; conformal inference [<a href="references.html#bib-candes2023">20</a>, <a href="references.html#bib-gui2024">21</a>] wraps any survival model into lower prediction bounds with a coverage guarantee. None of these methods has a Python implementation in the established packages <code>lifelines</code> [<a href="references.html#bib-davidsonpilon2019">22</a>] and <code>scikit-survival</code> [<a href="references.html#bib-polsterl2020">23</a>].</p>
+<h2 data-number="1.3" id="sec:intro:package"><span class="header-section-number">1.3</span> The survml package</h2>
+<p><code>survml</code> is a pure Python package built on NumPy, SciPy, pandas, scikit-learn and matplotlib; it uses <code>lifelines</code> for the Cox model. It is installed with</p>
+<pre class="code"><code>pip install survml</code></pre>
+<p>Table <a href="01-integrated-survival-analysis.html#tab:intro:modules">1.1</a> lists its modules. The estimators follow the conventions of scikit-learn where they fit: parameters are set in the constructor, <code>fit</code> returns the estimator, fitted attributes end with an underscore, and results are pandas tables. Event codes are uniform: 0 is censoring, <span class="math inline">\(1,2,\dots\)</span> are the causes of failure. Plots are in <code>survml.viz</code>; every function returns the matplotlib axes and accepts <code>ax=</code>.</p>
+<div id="tab:intro:modules">
+<table>
+<caption>Table 1.1. Modules of <code>survml</code>.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Module</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>core</code></td>
+<td style="text-align: left;">weighted Kaplan–Meier, Nelson–Aalen, Aalen–Johansen, log-rank tests, bootstrap bands</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>distributions</code></td>
+<td style="text-align: left;">Weibull, exponential, log-normal and log-logistic models for weighted censored data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>mixture</code></td>
+<td style="text-align: left;">cluster-weighted mixtures of local survival models, fuzzy rules</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>patterns</code></td>
+<td style="text-align: left;">frequent itemsets, frequent sequences, sequential rules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>itemsets</code></td>
+<td style="text-align: left;">period-wise itemsets, rules to competing outcomes, cumulative incidences</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sequences</code></td>
+<td style="text-align: left;">time-dependent confidences of sequences and sequential rules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>changeover</code></td>
+<td style="text-align: left;">root causes of long durations by Cox regression</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>competing</code>, <code>pseudo</code>, <code>restricted</code></td>
+<td style="text-align: left;">Fine–Gray regression, pseudo-observations, RMST and RMTL</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cure</code>, <code>stacking</code>, <code>conformal</code></td>
+<td style="text-align: left;">mixture cure models, survival stacking, conformal bounds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>metrics</code></td>
+<td style="text-align: left;">concordance, Brier score, D-calibration</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>datasets</code>, <code>simulate</code>, <code>viz</code></td>
+<td style="text-align: left;">public data, simulators with known truth, plots</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="1.4" id="sec:intro:data"><span class="header-section-number">1.4</span> The data of the book</h2>
+<p>The case studies use public data only (table <a href="01-integrated-survival-analysis.html#tab:intro:data">1.2</a>). The loaders of <code>survml.datasets</code> download every file once into a local folder, verify its SHA-256 checksum and return tidy tables; the medical and reliability data come from the R packages <code>survival</code>, <code>mstate</code>, <code>asaur</code> and <code>MASS</code> through the Rdatasets collection [<a href="references.html#bib-rdatasets">24</a>], the education data from the UCI repository. The case studies of the thesis — student records of the University of Pannonia, hospital records, machine setups — are confidential; the public data sets were chosen so that every method meets the same kind of problem.</p>
+<div id="tab:intro:data">
+<table>
+<caption>Table 1.2. Public data sets of the case studies.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Size</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rotterdam breast cancer [<a href="references.html#bib-royston2013rotterdam">25</a>]</td>
+<td style="text-align: left;">2982 patients</td>
+<td style="text-align: left;">mixtures of local models (section <a href="03-mixtures-of-local-survival-models.html#sec:mix:rotterdam">3.6</a>), stacking (section <a href="07-beyond-the-classical-toolbox.html#sec:beyond:stacking">7.3</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Veterans’ lung cancer trial [<a href="references.html#bib-kalbfleisch2002">10</a>]</td>
+<td style="text-align: left;">137 patients</td>
+<td style="text-align: left;">Kaplan–Meier and log-rank, RMST</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Malignant melanoma [<a href="references.html#bib-andersen1993">12</a>]</td>
+<td style="text-align: left;">205 patients</td>
+<td style="text-align: left;">mixture cure model</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MGUS [<a href="references.html#bib-kyle2002">26</a>]</td>
+<td style="text-align: left;">1384 patients</td>
+<td style="text-align: left;">competing risks, Fine–Gray, pseudo-observations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EBMT transplantation [<a href="references.html#bib-dewreede2011">27</a>]</td>
+<td style="text-align: left;">2279 patients</td>
+<td style="text-align: left;">sequential patterns of pathways (section <a href="05-sequential-patterns-with-time-dependent.html#sec:seq:ebmt">5.6</a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PBC sequential visits [<a href="references.html#bib-murtaugh1994">28</a>]</td>
+<td style="text-align: left;">312 patients</td>
+<td style="text-align: left;">itemsets per year, sequential rules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Glass capacitor life test [<a href="references.html#bib-meeker1998">29</a>]</td>
+<td style="text-align: left;">64 units</td>
+<td style="text-align: left;">root causes of durations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OULAD [<a href="references.html#bib-kuzilek2017">30</a>]</td>
+<td style="text-align: left;">32 593 registrations</td>
+<td style="text-align: left;">periods of assessments, conformal bounds</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 data-number="1.5" id="sec:intro:first"><span class="header-section-number">1.5</span> A first analysis</h2>
+<p>The following lines load the EBMT data, mine the frequent pathways of complications after stem cell transplantation and turn the confidence of the continuation “recovery <span class="math inline">\(\to\)</span> relapse” into a function of time with a bootstrap band — the method of chapter <a href="05-sequential-patterns-with-time-dependent.html#ch:sequences">5</a> in one call.</p>
+<div class="sourceCode" data-language="Python" id="cb2"><pre class="sourceCode python code"><code class="sourceCode python"><span id="cb2-1"><a aria-hidden="true" href="01-integrated-survival-analysis.html#cb2-1" tabindex="-1"></a>log, end, patients <span class="op">=</span> datasets.load_ebmt4()</span>
+<span id="cb2-2"><a aria-hidden="true" href="01-integrated-survival-analysis.html#cb2-2" tabindex="-1"></a>model <span class="op">=</span> sm.FrequentSequenceSurvival(min_support<span class="op">=</span><span class="fl">0.03</span>, max_len<span class="op">=</span><span class="dv">4</span>, terminal<span class="op">=</span>[<span class="st">"death"</span>]).fit(log, end<span class="op">=</span>end)</span>
+<span id="cb2-3"><a aria-hidden="true" href="01-integrated-survival-analysis.html#cb2-3" tabindex="-1"></a><span class="bu">print</span>(model.rules_[[<span class="st">"sequence"</span>, <span class="st">"support"</span>, <span class="st">"confidence"</span>, <span class="st">"median_elapsed"</span>]].head(<span class="dv">10</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div>
+<p>The table shows, for example, that 82 % of the patients with a relapse died afterwards, with a median delay of 92 days. Section <a href="05-sequential-patterns-with-time-dependent.html#sec:seq:ebmt">5.6</a> continues the analysis.</p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-classical-building-blocks.html'><small>Next</small>Classical building blocks</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#sec:intro:why'>1.1 Why integrate?</a></li><li><a href='#sec:intro:overview'>1.2 Overview of the methods</a></li><li><a href='#sec:intro:package'>1.3 The survml package</a></li><li><a href='#sec:intro:data'>1.4 The data of the book</a></li><li><a href='#sec:intro:first'>1.5 A first analysis</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Róbert Csalódi, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../survml-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">survml</a> (MIT) · <code>pip install survml</code></footer>
+</body>
+</html>
