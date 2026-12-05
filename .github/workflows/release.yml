@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Tag matches the package version
         run: |
-          v=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          v=$(python -c "import re; print(re.search(r'__version__ = \"([^\"]+)\"', open('src/survml/_version.py').read()).group(1))")
           test "v$v" = "${{ github.event.release.tag_name }}"
       - run: pip install build twine
       - run: python -m build
