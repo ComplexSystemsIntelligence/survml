@@ -1,0 +1,12 @@
+﻿survml.datasets.oulad\_periods
+==============================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: oulad_periods
+
+.. include:: survml.datasets.oulad_periods.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

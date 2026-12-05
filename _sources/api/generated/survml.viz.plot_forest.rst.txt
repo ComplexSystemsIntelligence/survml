@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_forest
+=======================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_forest
+
+.. include:: survml.viz.plot_forest.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

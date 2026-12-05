@@ -1,0 +1,12 @@
+﻿survml.patterns.build\_traces
+=============================
+
+.. currentmodule:: survml.patterns
+
+.. autofunction:: build_traces
+
+.. include:: survml.patterns.build_traces.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

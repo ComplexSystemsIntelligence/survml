@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr_auto_examples_07_durations:
+
+Root causes of long durations
+-----------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ruppert, Csalódi and Abonyi (2021) model machine setup times as survival times and look for the products and operators that significantly prolong them. The same analysis on a public reliability test: the lifetimes of 64 glass capacitors tested at two temperatures and four voltages. Which factor levels shorten the life, and by how much?">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_durations/images/thumb/sphx_glr_plot_01_capacitor_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_durations/plot_01_capacitor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Root causes of long durations: Cox regression with factors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_durations/plot_01_capacitor
+

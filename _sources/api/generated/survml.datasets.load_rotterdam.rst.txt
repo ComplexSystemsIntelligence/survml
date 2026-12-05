@@ -1,0 +1,12 @@
+﻿survml.datasets.load\_rotterdam
+===============================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: load_rotterdam
+
+.. include:: survml.datasets.load_rotterdam.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

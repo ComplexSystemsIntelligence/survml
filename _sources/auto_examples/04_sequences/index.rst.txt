@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_04_sequences:
+
+Sequential patterns with time-dependent confidences
+---------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The EBMT data follow 2279 patients after allogeneic stem cell transplantation through platelet recovery, acute graft-versus-host disease, relapse and death. Frequent sequence mining finds the typical pathways; the survival analysis of the elapsed times turns each rule confidence into a function of time (Csalódi, Bagyura, Vathy-Fogarassy and Abonyi, 2024), with a bootstrap band.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_01_ebmt_sequences_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_01_ebmt_sequences`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time-dependent confidences of patient pathways after transplantation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sequential rules X\Rightarrow Y connect sets of findings that occur in any order to sets that follow them (Csalódi, Bagyura and Abonyi, 2024, MethodsX). For a patient with given findings, the rules whose antecedent is present predict the next findings and death, with their probability within five years.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_02_pbc_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_02_pbc_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequential rules of abnormal findings (PBC)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Simulated traces start with A (70 %); after an exponential delay with mean 5, A continues with B with probability 0.6. Every trace is observed for a uniform time between 5 and 40 units, so many continuations are not yet seen when the observation ends. The published estimator multiplies the rule confidence with the distribution of the observed delays; the censoring-aware estimator of survml keeps the traces whose observation ended in the risk set. Only the second one recovers the true curve 0.6\,(1-e^{-t/5}).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_03_censoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_03_censoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Censoring and the confidence of a continuation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_sequences/plot_01_ebmt_sequences
+   /auto_examples/04_sequences/plot_02_pbc_rules
+   /auto_examples/04_sequences/plot_03_censoring
+

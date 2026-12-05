@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C The example gallery · Integrated Survival Analysis and Machine Learning in Python</title>
+<meta name="description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<meta name="author" content="Róbert Csalódi, János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/survml/book/c-the-example-gallery.html" />
+<meta property="og:title" content="C The example gallery · Integrated Survival Analysis and Machine Learning in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/survml/book/c-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/survml/book/cover.png" />
+<meta property="og:description" content="Open-access book on integrated survival analysis and machine learning with the survml Python package: mixtures of local Weibull models read as fuzzy rules, frequent itemsets and competing risks, time-dependent confidences of sequential patterns, Fine-Gray regression, pseudo-observations, RMST, mixture cure models, survival stacking and conformal prediction bounds, on public data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="web.css" />
+<script>window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']]}, svg: {fontCache: 'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Integrated Survival Analysis and Machine Learning in Python</b><small>The survml toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../survml-book.pdf'>PDF</a><a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-integrated-survival-analysis.html'><span class='num'>1</span>Integrated survival analysis</a></li><li><a href='02-classical-building-blocks.html'><span class='num'>2</span>Classical building blocks</a></li><li><a href='03-mixtures-of-local-survival-models.html'><span class='num'>3</span>Mixtures of local survival models</a></li><li><a href='04-frequent-itemsets-and-competing-risks.html'><span class='num'>4</span>Frequent itemsets and competing risks</a></li><li><a href='05-sequential-patterns-with-time-dependent.html'><span class='num'>5</span>Sequential patterns with time-dependent confidences</a></li><li><a href='06-competing-risks-regression.html'><span class='num'>6</span>Competing-risks regression</a></li><li><a href='07-beyond-the-classical-toolbox.html'><span class='num'>7</span>Beyond the classical toolbox</a></li><li><a href='08-root-causes-of-long-durations.html'><span class='num'>8</span>Root causes of long durations</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-survml-and-other-survival-software.html'><span class='num'>B</span>survml and other survival software</a></li><li class='current'><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='references.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<h1 id="app:examples"><span class="header-section-number">C</span> The example gallery</h1>
+<div class="roadmap">
+<p>Every method of the toolbox has at least one runnable example script. The scripts load public data (or simulate data with a known truth) and explain the method and its result in their comments. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of <code>examples/</code>, with the first figure of the book that each script produced.</p>
+</div>
+<h2 id="classical-building-blocks">Classical building blocks</h2>
+<p>Folder <code>examples/01_basics/</code>. The methods are described in chapter <a href="02-classical-building-blocks.html#ch:found">2</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_01_kaplan_meier.py</code></td>
+<td style="text-align: left;">Kaplan–Meier, log-rank and Aalen–Johansen</td>
+<td style="text-align: left;"><a href="02-classical-building-blocks.html#fig:found:aj">2.2</a>  </td>
+</tr>
+</tbody>
+</table>
+<h2 id="mixtures-of-local-survival-models-and-fuzzy-rules">Mixtures of local survival models and fuzzy rules</h2>
+<p>Folder <code>examples/02_mixtures/</code>. The methods are described in chapter <a href="03-mixtures-of-local-survival-models.html#ch:mixture">3</a>.</p>
+<div class="tabular">
+<p><span>lll</span> Script &amp; Topic &amp; Figure<br/>
+<code>plot_01_synthetic_mixture.py</code> &amp; Cluster-weighted Weibull mixture on simulated data &amp; <a href="03-mixtures-of-local-survival-models.html#fig:mix:synthetic">3.1</a>  <code>plot_02_rotterdam_mixture.py</code> &amp; Local survival models of breast cancer patients (Rotterdam) &amp; <a href="03-mixtures-of-local-survival-models.html#fig:mix:rotterdam">3.2</a>  </p>
+</div>
+<h2 id="frequent-itemsets-and-competing-risks">Frequent itemsets and competing risks</h2>
+<p>Folder <code>examples/03_itemsets/</code>. The methods are described in chapter <a href="04-frequent-itemsets-and-competing-risks.html#ch:itemsets">4</a>.</p>
+<div class="tabular">
+<p><span>lll</span> Script &amp; Topic &amp; Figure<br/>
+<code>plot_01_pbc_itemsets.py</code> &amp; Abnormal findings and competing outcomes in liver disease (PBC) &amp; <a href="04-frequent-itemsets-and-competing-risks.html#fig:items:pbc">4.2</a>  <code>plot_02_oulad_itemsets.py</code> &amp; Missed and failed assessments before withdrawal (Open University) &amp; <a href="04-frequent-itemsets-and-competing-risks.html#fig:items:oulad">4.3</a>  </p>
+</div>
+<h2 id="sequential-patterns-with-time-dependent-confidences">Sequential patterns with time-dependent confidences</h2>
+<p>Folder <code>examples/04_sequences/</code>. The methods are described in chapter <a href="05-sequential-patterns-with-time-dependent.html#ch:sequences">5</a>.</p>
+<div class="tabular">
+<p><span>lll</span> Script &amp; Topic &amp; Figure<br/>
+<code>plot_01_ebmt_sequences.py</code> &amp; Time-dependent confidences of patient pathways after transplantation &amp; <a href="05-sequential-patterns-with-time-dependent.html#fig:seq:ebmt">5.3</a>  <code>plot_02_pbc_rules.py</code> &amp; Sequential rules of abnormal findings (PBC) &amp; <a href="05-sequential-patterns-with-time-dependent.html#fig:seq:pbcrules">5.4</a>  <code>plot_03_censoring.py</code> &amp; Censoring and the confidence of a continuation &amp; <a href="05-sequential-patterns-with-time-dependent.html#fig:seq:censoring">5.2</a>  </p>
+</div>
+<h2 id="competing-risks-regression">Competing-risks regression</h2>
+<p>Folder <code>examples/05_competing/</code>. The methods are described in chapter <a href="06-competing-risks-regression.html#ch:competing">6</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_01_mgus_fine_gray.py</code></td>
+<td style="text-align: left;">Fine–Gray regression and pseudo-observations (MGUS)</td>
+<td style="text-align: left;"><a href="06-competing-risks-regression.html#fig:comp:fg">6.1</a>  </td>
+</tr>
+</tbody>
+</table>
+<h2 id="beyond-the-classical-toolbox">Beyond the classical toolbox</h2>
+<p>Folder <code>examples/06_beyond/</code>. The methods are described in chapter <a href="07-beyond-the-classical-toolbox.html#ch:beyond">7</a>.</p>
+<div class="tabular">
+<p><span>lll</span> Script &amp; Topic &amp; Figure<br/>
+<code>plot_01_rmst.py</code> &amp; Restricted mean survival time when hazards cross &amp; <a href="07-beyond-the-classical-toolbox.html#fig:beyond:rmst">7.1</a>  <code>plot_02_cure.py</code> &amp; A cured fraction after melanoma surgery &amp; <a href="07-beyond-the-classical-toolbox.html#fig:beyond:cure">7.2</a>  <code>plot_03_stacking.py</code> &amp; Survival stacking: classifiers as survival models &amp; <a href="07-beyond-the-classical-toolbox.html#fig:beyond:brier">7.4</a>  <code>plot_04_conformal.py</code> &amp; Conformal lower bounds of the time to withdrawal (Open University) &amp; <a href="07-beyond-the-classical-toolbox.html#fig:beyond:alphahat">7.5</a>  </p>
+</div>
+<h2 id="root-causes-of-long-durations">Root causes of long durations</h2>
+<p>Folder <code>examples/07_durations/</code>. The methods are described in chapter <a href="08-root-causes-of-long-durations.html#ch:durations">8</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Script</th>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>plot_01_capacitor.py</code></td>
+<td style="text-align: left;">Root causes of long durations: Cox regression with factors</td>
+<td style="text-align: left;"><a href="08-root-causes-of-long-durations.html#fig:dur:capacitor">8.2</a>  </td>
+</tr>
+</tbody>
+</table>
+<nav class='pager'><a class='prev' href='b-survml-and-other-survival-software.html'><small>Previous</small>survml and other survival software</a><a class='next' href='references.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#classical-building-blocks'>Classical building blocks</a></li><li><a href='#mixtures-of-local-survival-models-and-fuzzy-rules'>Mixtures of local survival models and fuzzy rules</a></li><li><a href='#frequent-itemsets-and-competing-risks'>Frequent itemsets and competing risks</a></li><li><a href='#sequential-patterns-with-time-dependent-confidences'>Sequential patterns with time-dependent confidences</a></li><li><a href='#competing-risks-regression'>Competing-risks regression</a></li><li><a href='#beyond-the-classical-toolbox'>Beyond the classical toolbox</a></li><li><a href='#root-causes-of-long-durations'>Root causes of long durations</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 Róbert Csalódi, János Abonyi · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../survml-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/survml' target="_blank" rel="noopener">survml</a> (MIT) · <code>pip install survml</code></footer>
+</body>
+</html>

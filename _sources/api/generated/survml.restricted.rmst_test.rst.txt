@@ -1,0 +1,12 @@
+﻿survml.restricted.rmst\_test
+============================
+
+.. currentmodule:: survml.restricted
+
+.. autofunction:: rmst_test
+
+.. include:: survml.restricted.rmst_test.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

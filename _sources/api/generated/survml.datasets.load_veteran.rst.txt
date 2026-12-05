@@ -1,0 +1,12 @@
+﻿survml.datasets.load\_veteran
+=============================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: load_veteran
+
+.. include:: survml.datasets.load_veteran.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.metrics.uno\_concordance
+===============================
+
+.. currentmodule:: survml.metrics
+
+.. autofunction:: uno_concordance
+
+.. include:: survml.metrics.uno_concordance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

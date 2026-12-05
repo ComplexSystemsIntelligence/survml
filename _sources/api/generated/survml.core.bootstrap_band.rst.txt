@@ -1,0 +1,12 @@
+﻿survml.core.bootstrap\_band
+===========================
+
+.. currentmodule:: survml.core
+
+.. autofunction:: bootstrap_band
+
+.. include:: survml.core.bootstrap_band.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

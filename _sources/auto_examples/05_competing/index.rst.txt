@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr_auto_examples_05_competing:
+
+Competing-risks regression
+--------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which patients with monoclonal gammopathy progress to a plasma cell malignancy before they die of other causes? The Fine–Gray model gives subdistribution hazard ratios that act directly on the cumulative incidence of progression. Regression on jackknife pseudo-observations of the cumulative incidence at 5, 10 and 20 years answers the same question with a different, assumption-light estimator.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_competing/images/thumb/sphx_glr_plot_01_mgus_fine_gray_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_competing/plot_01_mgus_fine_gray`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine–Gray regression and pseudo-observations (MGUS)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_competing/plot_01_mgus_fine_gray
+

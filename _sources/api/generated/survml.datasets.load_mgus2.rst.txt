@@ -1,0 +1,12 @@
+﻿survml.datasets.load\_mgus2
+===========================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: load_mgus2
+
+.. include:: survml.datasets.load_mgus2.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

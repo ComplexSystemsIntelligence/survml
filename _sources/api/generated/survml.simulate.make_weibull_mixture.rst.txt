@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_weibull\_mixture
+======================================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_weibull_mixture
+
+.. include:: survml.simulate.make_weibull_mixture.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.core.survival\_table
+===========================
+
+.. currentmodule:: survml.core
+
+.. autofunction:: survival_table
+
+.. include:: survml.core.survival_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

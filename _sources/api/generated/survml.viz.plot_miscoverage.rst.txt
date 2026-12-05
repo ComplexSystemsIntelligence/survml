@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_miscoverage
+============================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_miscoverage
+
+.. include:: survml.viz.plot_miscoverage.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

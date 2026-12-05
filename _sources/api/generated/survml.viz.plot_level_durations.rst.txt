@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_level\_durations
+=================================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_level_durations
+
+.. include:: survml.viz.plot_level_durations.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

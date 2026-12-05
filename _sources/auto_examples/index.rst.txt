@@ -1,0 +1,450 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example loads a public data set (downloaded once and verified by its
+SHA-256) or simulates data with a known truth, explains the method and what
+the picture shows. The sections follow the book: the classical estimators,
+the cluster-weighted mixtures of local survival models, frequent itemsets
+and competing risks, sequential patterns with time-dependent confidences,
+competing-risks regression, the methods beyond the classical toolbox, and
+the root causes of long durations. The same scripts produce every computed
+figure of the book and run as Jupyter notebooks.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Classical building blocks
+-------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every integrated method of survml ends in an empirical estimate of a distribution of times. This example shows the three estimators on two public cohorts: the Kaplan–Meier curves of the Veterans&#x27; Administration lung cancer trial (standard versus test chemotherapy) with the log-rank test, and the cumulative incidences of progression and death in the Mayo Clinic MGUS cohort, where death without progression is a competing risk.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_kaplan_meier_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_kaplan_meier`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kaplan–Meier, log-rank and Aalen–Johansen</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Mixtures of local survival models and fuzzy rules
+--------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three groups of subjects differ both in their survival (Weibull scale 2, 6 and 15, shape 0.8, 2 and 4) and in their covariates (two Gaussian variables and a categorical one). The expectation–maximization algorithm of Csalódi, Bagyura and Abonyi (2021) recovers the groups from the joint similarity of times and covariates, even though a quarter of the times are censored.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_mixtures/images/thumb/sphx_glr_plot_01_synthetic_mixture_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_mixtures/plot_01_synthetic_mixture`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cluster-weighted Weibull mixture on simulated data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Rotterdam tumour bank holds 2982 primary breast cancer patients with age, tumour size and grade, nodal status, hormone receptors and treatment. The cluster-weighted mixture partitions them into local models with their own relapse-free survival and their own operating region: Gaussian membership functions for the continuous variables and level probabilities for the categorical ones. Read as Takagi–Sugeno fuzzy rules they describe which patients share which prognosis — without a proportional-hazards assumption.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_mixtures/images/thumb/sphx_glr_plot_02_rotterdam_mixture_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_mixtures/plot_02_rotterdam_mixture`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local survival models of breast cancer patients (Rotterdam)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Frequent itemsets and competing risks
+-------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Mayo Clinic PBC follow-up records laboratory and clinical findings at repeated visits. In every year of follow-up the frequent combinations of abnormal findings are mined, and association rules connect them to the two competing outcomes, death and liver transplantation (Csalódi and Abonyi, 2021). The supports of the outcomes give the cumulative incidence functions directly, and the segment of patients that shows a given pattern of findings gets its own incidence curve.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_itemsets/images/thumb/sphx_glr_plot_01_pbc_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_itemsets/plot_01_pbc_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Abnormal findings and competing outcomes in liver disease (PBC)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Open University Learning Analytics Dataset follows students of online modules. Periods of four weeks play the role of semesters: in each period the assessments a student missed or failed are the triggering events, and the outcome at the end is withdrawal, failure or a pass. This is the setting of the course-failure analysis of student dropout of Csalódi and Abonyi (2021), on public data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_itemsets/images/thumb/sphx_glr_plot_02_oulad_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_itemsets/plot_02_oulad_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Missed and failed assessments before withdrawal (Open University)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sequential patterns with time-dependent confidences
+---------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The EBMT data follow 2279 patients after allogeneic stem cell transplantation through platelet recovery, acute graft-versus-host disease, relapse and death. Frequent sequence mining finds the typical pathways; the survival analysis of the elapsed times turns each rule confidence into a function of time (Csalódi, Bagyura, Vathy-Fogarassy and Abonyi, 2024), with a bootstrap band.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_01_ebmt_sequences_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_01_ebmt_sequences`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time-dependent confidences of patient pathways after transplantation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sequential rules X\Rightarrow Y connect sets of findings that occur in any order to sets that follow them (Csalódi, Bagyura and Abonyi, 2024, MethodsX). For a patient with given findings, the rules whose antecedent is present predict the next findings and death, with their probability within five years.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_02_pbc_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_02_pbc_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequential rules of abnormal findings (PBC)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Simulated traces start with A (70 %); after an exponential delay with mean 5, A continues with B with probability 0.6. Every trace is observed for a uniform time between 5 and 40 units, so many continuations are not yet seen when the observation ends. The published estimator multiplies the rule confidence with the distribution of the observed delays; the censoring-aware estimator of survml keeps the traces whose observation ended in the risk set. Only the second one recovers the true curve 0.6\,(1-e^{-t/5}).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_sequences/images/thumb/sphx_glr_plot_03_censoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_sequences/plot_03_censoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Censoring and the confidence of a continuation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Competing-risks regression
+--------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which patients with monoclonal gammopathy progress to a plasma cell malignancy before they die of other causes? The Fine–Gray model gives subdistribution hazard ratios that act directly on the cumulative incidence of progression. Regression on jackknife pseudo-observations of the cumulative incidence at 5, 10 and 20 years answers the same question with a different, assumption-light estimator.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_competing/images/thumb/sphx_glr_plot_01_mgus_fine_gray_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_competing/plot_01_mgus_fine_gray`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fine–Gray regression and pseudo-observations (MGUS)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Beyond the classical toolbox
+----------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In the veterans&#x27; trial the survival curves of the two arms cross. The restricted mean survival time — the area under the curve up to a horizon — summarizes the difference in days without assuming proportional hazards.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_01_rmst_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_01_rmst`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Restricted mean survival time when hazards cross</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Of 205 melanoma patients operated in Odense, most never died of melanoma: the Kaplan–Meier curve levels off. The mixture cure model separates whether a patient is susceptible (logistic incidence) from when the susceptible ones die (Weibull latency).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_02_cure_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_02_cure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A cured fraction after melanoma surgery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Survival stacking (Craig, Zhong and Tibshirani) turns every risk set into a block of binary classification rows. Logistic regression then approximates the Cox model; gradient boosting gives a non-linear survival model. Both are evaluated on held-out Rotterdam patients with Harrell&#x27;s and Uno&#x27;s concordance, the IPCW Brier score and D-calibration.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_03_stacking_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_03_stacking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Survival stacking: classifiers as survival models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every student of a module presentation is censored at its end, a date known in advance: Type I censoring. Conformal inference turns any survival model into a lower prediction bound \hat L(\mathbf x) such that at least 90 % of the students stay registered at least until their bound. The adaptive cut-offs of Gui, Hore, Ren and Barber (2024) calibrate a whole family of model quantiles; the fixed cut-off of Candès, Lei and Ren (2023) is the simpler original.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_04_conformal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_04_conformal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conformal lower bounds of the time to withdrawal (Open University)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Root causes of long durations
+-----------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ruppert, Csalódi and Abonyi (2021) model machine setup times as survival times and look for the products and operators that significantly prolong them. The same analysis on a public reliability test: the lifetimes of 64 glass capacitors tested at two temperatures and four voltages. Which factor levels shorten the life, and by how much?">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_durations/images/thumb/sphx_glr_plot_01_capacitor_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_durations/plot_01_capacitor`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Root causes of long durations: Cox regression with factors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_mixtures/index.rst
+   /auto_examples/03_itemsets/index.rst
+   /auto_examples/04_sequences/index.rst
+   /auto_examples/05_competing/index.rst
+   /auto_examples/06_beyond/index.rst
+   /auto_examples/07_durations/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

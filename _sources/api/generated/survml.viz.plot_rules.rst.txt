@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_rules
+======================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_rules
+
+.. include:: survml.viz.plot_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
