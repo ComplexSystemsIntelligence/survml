@@ -3,7 +3,15 @@ message: "If you use survml, please cite it as below, together with the original
 type: software
 title: "survml: integrated survival analysis and machine learning in Python"
 version: "1.0"
-date-released: 2026-12-04
+date-released: 2026-12-05
+doi: 10.5281/zenodo.24851665
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24851665
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.24851666
+    description: "Version 1.0"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/survml"
 url: "https://complexsystemsintelligence.github.io/survml"

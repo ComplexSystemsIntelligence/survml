@@ -5,6 +5,7 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/survml/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/survml/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/survml)
 [![book](https://img.shields.io/badge/book-web%20%C2%B7%20PDF-D55E00)](https://complexsystemsintelligence.github.io/survml/book/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24851665.svg)](https://doi.org/10.5281/zenodo.24851665)
 [![PyPI](https://img.shields.io/pypi/v/survml.svg)](https://pypi.org/project/survml/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ComplexSystemsIntelligence/survml/blob/main/notebooks/survml_tour.ipynb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/survml/blob/main/LICENSE)
@@ -86,7 +87,9 @@ theory behind every function.
 
 ## Citing
 
-Please cite the software (`CITATION.cff`) together with the original
+Please cite the software — R. Csalódi, J. Abonyi: *survml: integrated survival analysis
+and machine learning in Python*, 2026, [doi:10.5281/zenodo.24851665](https://doi.org/10.5281/zenodo.24851665)
+(`CITATION.cff`) — together with the original
 publications of the methods you use:
 
 * R. Csalódi, Z. Bagyura, J. Abonyi: Mixture of survival analysis models — cluster-weighted Weibull distributions. *IEEE Access* 9 (2021) 152288–152299. [doi:10.1109/ACCESS.2021.3127576](https://doi.org/10.1109/ACCESS.2021.3127576)

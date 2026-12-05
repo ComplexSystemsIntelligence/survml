@@ -590,7 +590,7 @@ runs as a Jupyter notebook.</p>
 </section>
 <h2 class="toc-head">Contents</h2>
 <ol class="fulltoc">{toc}</ol>
-<div class="imprint"><p>© 2026 {AUTHORS}. Licensed under CC BY 4.0. The research was supported by the National Research,
+<div class="imprint"><p>© 2026 {AUTHORS}. Licensed under CC BY 4.0. Software archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.24851665">doi:10.5281/zenodo.24851665</a>. The research was supported by the National Research,
 Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.</p></div>"""
     (SITE / "index.html").write_text(wrap("Title page", index, nav_html(pages, None), "", "home",
                                           head_extra=SCHOLAR_META), encoding="utf-8")

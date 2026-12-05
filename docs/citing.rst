@@ -7,7 +7,9 @@ chapter of the book lists them. ``CITATION.cff`` in the repository holds the
 citation in machine-readable form.
 
    R. Csalódi, J. Abonyi, *survml: integrated survival analysis and machine
-   learning in Python*, 2026, https://github.com/ComplexSystemsIntelligence/survml.
+   learning in Python*, version 1.0, 2026,
+   `doi:10.5281/zenodo.24851665 <https://doi.org/10.5281/zenodo.24851665>`__ (all versions; version 1.0:
+   `doi:10.5281/zenodo.24851666 <https://doi.org/10.5281/zenodo.24851666>`__).
 
 The integrated methods:
 
