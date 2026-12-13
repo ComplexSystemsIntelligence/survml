@@ -433,7 +433,8 @@ def wrap(title, body, left, right, extra_class="", page="index.html", head_extra
 <meta property="og:description" content="{html.escape(DESCRIPTION)}" />
 {head_extra}<link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="web.css" />
-{MATHJAX}</head>
+{MATHJAX}<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
 <body class="{extra_class}">
 {header_html()}
 <div class="layout">
