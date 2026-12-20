@@ -23,6 +23,8 @@ elsewhere. The classical estimators come from a small weighted core and from
 [lifelines](https://lifelines.readthedocs.io); scikit-learn classifiers plug
 into the learning-based methods.
 
+How does survml compare with other packages for survival analysis with machine learning? See [choosing a package](https://complexsystemsintelligence.github.io/survml/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `survml.core` | Kaplan–Meier (weights, delayed entry, Greenwood, log–log CI), Nelson–Aalen, Aalen–Johansen, log-rank tests with Fleming–Harrington weights, pairwise tests, bootstrap bands |

@@ -91,5 +91,6 @@ implementation elsewhere. Every method is demonstrated on public data.
    api/index
    book
    software
+   choosing
    citing
    changelog

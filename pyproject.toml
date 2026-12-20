@@ -58,6 +58,10 @@ Homepage = "https://github.com/ComplexSystemsIntelligence/survml"
 Documentation = "https://complexsystemsintelligence.github.io/survml"
 Repository = "https://github.com/ComplexSystemsIntelligence/survml"
 Issues = "https://github.com/ComplexSystemsIntelligence/survml/issues"
+"Book (online)" = "https://complexsystemsintelligence.github.io/survml/book/"
+Citation = "https://complexsystemsintelligence.github.io/survml/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24851665"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/survml/choosing.html"
 
 [tool.hatch.version]
 path = "src/survml/_version.py"
