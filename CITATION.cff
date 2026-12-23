@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use survml, please cite it as below, together with the original publications of the methods you use."
 type: software
 title: "survml: integrated survival analysis and machine learning in Python"
-version: "1.0"
-date-released: 2026-12-05
+version: "1.0.1"
+date-released: 2026-12-23
 doi: 10.5281/zenodo.24851665
 identifiers:
   - type: doi

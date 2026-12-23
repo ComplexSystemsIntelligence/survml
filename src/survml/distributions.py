@@ -62,7 +62,8 @@ class Lifetime:
         """:math:`\\delta\\log f+(1-\\delta)\\log S` for every observation."""
         t = np.maximum(np.asarray(t, dtype=float), 1e-12)
         d = np.asarray(d, dtype=float)
-        return d * self.logpdf(t, scale, shape) + (1 - d) * self.logsf(t, scale, shape)
+        # np.where, not a weighted sum: 0 * (-inf) would be NaN
+        return np.where(np.asarray(d) > 0, self.logpdf(t, scale, shape), self.logsf(t, scale, shape))
 
     def median(self, scale, shape):
         return float(self.ppf(0.5, scale, shape))
@@ -116,6 +117,8 @@ class Weibull(Lifetime):
         w = np.ones_like(t) if w is None else np.asarray(w, dtype=float)
         R = float(np.sum(w * d))
         if R <= 1e-10 or w.sum() <= 1e-10:
+            if init is not None:  # no events: keep the previous parameters, the likelihood cannot fall
+                return float(init[0]), float(init[1])
             return float(np.average(t, weights=w + 1e-12) * 2), 1.0
         s = np.exp(np.sum(w * d * np.log(t)) / R) if R > 0 else np.median(t)
         lu = np.log(t / s)
@@ -182,11 +185,12 @@ class LogLogistic(Lifetime):
 
     def logpdf(self, t, scale, shape):
         z = np.maximum(t, 1e-300) / scale
-        return np.log(shape / scale) + (shape - 1) * np.log(z) - 2 * np.log1p(z**shape)
+        # logaddexp(0, b log z) = log(1 + z^b) without the overflow of z^b
+        return np.log(shape / scale) + (shape - 1) * np.log(z) - 2 * np.logaddexp(0.0, shape * np.log(z))
 
     def logsf(self, t, scale, shape):
-        z = np.asarray(t, dtype=float) / scale
-        return -np.log1p(z**shape)
+        z = np.maximum(np.asarray(t, dtype=float), 1e-300) / scale
+        return -np.logaddexp(0.0, shape * np.log(z))
 
     def ppf(self, p, scale, shape):
         p = np.asarray(p, dtype=float)
