@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_type1\_censored
+=====================================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_type1_censored
+
+.. include:: survml.simulate.make_type1_censored.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_mixture
+========================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_mixture
+
+.. include:: survml.viz.plot_mixture.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

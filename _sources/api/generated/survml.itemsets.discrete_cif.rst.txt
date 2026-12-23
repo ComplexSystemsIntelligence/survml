@@ -1,0 +1,12 @@
+﻿survml.itemsets.discrete\_cif
+=============================
+
+.. currentmodule:: survml.itemsets
+
+.. autofunction:: discrete_cif
+
+.. include:: survml.itemsets.discrete_cif.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

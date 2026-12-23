@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_06_beyond:
+
+Beyond the classical toolbox
+----------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In the veterans&#x27; trial the survival curves of the two arms cross. The restricted mean survival time — the area under the curve up to a horizon — summarizes the difference in days without assuming proportional hazards.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_01_rmst_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_01_rmst`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Restricted mean survival time when hazards cross</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Of 205 melanoma patients operated in Odense, most never died of melanoma: the Kaplan–Meier curve levels off. The mixture cure model separates whether a patient is susceptible (logistic incidence) from when the susceptible ones die (Weibull latency).">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_02_cure_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_02_cure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A cured fraction after melanoma surgery</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Survival stacking (Craig, Zhong and Tibshirani) turns every risk set into a block of binary classification rows. Logistic regression then approximates the Cox model; gradient boosting gives a non-linear survival model. Both are evaluated on held-out Rotterdam patients with Harrell&#x27;s and Uno&#x27;s concordance, the IPCW Brier score and D-calibration.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_03_stacking_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_03_stacking`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Survival stacking: classifiers as survival models</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every student of a module presentation is censored at its end, a date known in advance: Type I censoring. Conformal inference turns any survival model into a lower prediction bound \hat L(\mathbf x) such that at least 90 % of the students stay registered at least until their bound. The adaptive cut-offs of Gui, Hore, Ren and Barber (2024) calibrate a whole family of model quantiles; the fixed cut-off of Candès, Lei and Ren (2023) is the simpler original.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_beyond/images/thumb/sphx_glr_plot_04_conformal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_beyond/plot_04_conformal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Conformal lower bounds of the time to withdrawal (Open University)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_beyond/plot_01_rmst
+   /auto_examples/06_beyond/plot_02_cure
+   /auto_examples/06_beyond/plot_03_stacking
+   /auto_examples/06_beyond/plot_04_conformal
+

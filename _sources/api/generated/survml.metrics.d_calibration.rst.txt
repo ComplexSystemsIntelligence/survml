@@ -1,0 +1,12 @@
+﻿survml.metrics.d\_calibration
+=============================
+
+.. currentmodule:: survml.metrics
+
+.. autofunction:: d_calibration
+
+.. include:: survml.metrics.d_calibration.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

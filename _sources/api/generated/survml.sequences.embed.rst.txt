@@ -1,0 +1,12 @@
+﻿survml.sequences.embed
+======================
+
+.. currentmodule:: survml.sequences
+
+.. autofunction:: embed
+
+.. include:: survml.sequences.embed.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

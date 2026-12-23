@@ -1,0 +1,12 @@
+﻿survml.patterns.frequent\_sequences
+===================================
+
+.. currentmodule:: survml.patterns
+
+.. autofunction:: frequent_sequences
+
+.. include:: survml.patterns.frequent_sequences.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

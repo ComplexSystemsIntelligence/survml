@@ -1,0 +1,12 @@
+﻿survml.metrics.concordance\_index
+=================================
+
+.. currentmodule:: survml.metrics
+
+.. autofunction:: concordance_index
+
+.. include:: survml.metrics.concordance_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

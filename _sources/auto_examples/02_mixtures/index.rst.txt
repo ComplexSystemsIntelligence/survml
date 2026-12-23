@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_02_mixtures:
+
+Mixtures of local survival models and fuzzy rules
+--------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three groups of subjects differ both in their survival (Weibull scale 2, 6 and 15, shape 0.8, 2 and 4) and in their covariates (two Gaussian variables and a categorical one). The expectation–maximization algorithm of Csalódi, Bagyura and Abonyi (2021) recovers the groups from the joint similarity of times and covariates, even though a quarter of the times are censored.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_mixtures/images/thumb/sphx_glr_plot_01_synthetic_mixture_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_mixtures/plot_01_synthetic_mixture`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Cluster-weighted Weibull mixture on simulated data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Rotterdam tumour bank holds 2982 primary breast cancer patients with age, tumour size and grade, nodal status, hormone receptors and treatment. The cluster-weighted mixture partitions them into local models with their own relapse-free survival and their own operating region: Gaussian membership functions for the continuous variables and level probabilities for the categorical ones. Read as Takagi–Sugeno fuzzy rules they describe which patients share which prognosis — without a proportional-hazards assumption.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_mixtures/images/thumb/sphx_glr_plot_02_rotterdam_mixture_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_mixtures/plot_02_rotterdam_mixture`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Local survival models of breast cancer patients (Rotterdam)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_mixtures/plot_01_synthetic_mixture
+   /auto_examples/02_mixtures/plot_02_rotterdam_mixture
+

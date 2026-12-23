@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+Classical building blocks
+-------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every integrated method of survml ends in an empirical estimate of a distribution of times. This example shows the three estimators on two public cohorts: the Kaplan–Meier curves of the Veterans&#x27; Administration lung cancer trial (standard versus test chemotherapy) with the log-rank test, and the cumulative incidences of progression and death in the Mayo Clinic MGUS cohort, where death without progression is a competing risk.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_kaplan_meier_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_kaplan_meier`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Kaplan–Meier, log-rank and Aalen–Johansen</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_kaplan_meier
+

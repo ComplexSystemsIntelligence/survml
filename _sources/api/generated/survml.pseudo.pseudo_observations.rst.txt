@@ -1,0 +1,12 @@
+﻿survml.pseudo.pseudo\_observations
+==================================
+
+.. currentmodule:: survml.pseudo
+
+.. autofunction:: pseudo_observations
+
+.. include:: survml.pseudo.pseudo_observations.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

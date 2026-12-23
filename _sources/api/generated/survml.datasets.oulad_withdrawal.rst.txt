@@ -1,0 +1,12 @@
+﻿survml.datasets.oulad\_withdrawal
+=================================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: oulad_withdrawal
+
+.. include:: survml.datasets.oulad_withdrawal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

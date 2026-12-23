@@ -1,0 +1,12 @@
+﻿survml.datasets.fetch
+=====================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: fetch
+
+.. include:: survml.datasets.fetch.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.mixture.select\_n\_components
+====================================
+
+.. currentmodule:: survml.mixture
+
+.. autofunction:: select_n_components
+
+.. include:: survml.mixture.select_n_components.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

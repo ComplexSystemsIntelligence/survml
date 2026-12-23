@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_confidence\_function
+=====================================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_confidence_function
+
+.. include:: survml.viz.plot_confidence_function.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_03_itemsets:
+
+Frequent itemsets and competing risks
+-------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Mayo Clinic PBC follow-up records laboratory and clinical findings at repeated visits. In every year of follow-up the frequent combinations of abnormal findings are mined, and association rules connect them to the two competing outcomes, death and liver transplantation (Csalódi and Abonyi, 2021). The supports of the outcomes give the cumulative incidence functions directly, and the segment of patients that shows a given pattern of findings gets its own incidence curve.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_itemsets/images/thumb/sphx_glr_plot_01_pbc_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_itemsets/plot_01_pbc_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Abnormal findings and competing outcomes in liver disease (PBC)</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Open University Learning Analytics Dataset follows students of online modules. Periods of four weeks play the role of semesters: in each period the assessments a student missed or failed are the triggering events, and the outcome at the end is withdrawal, failure or a pass. This is the setting of the course-failure analysis of student dropout of Csalódi and Abonyi (2021), on public data.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_itemsets/images/thumb/sphx_glr_plot_02_oulad_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_itemsets/plot_02_oulad_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Missed and failed assessments before withdrawal (Open University)</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_itemsets/plot_01_pbc_itemsets
+   /auto_examples/03_itemsets/plot_02_oulad_itemsets
+

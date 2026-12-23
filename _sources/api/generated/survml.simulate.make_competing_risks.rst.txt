@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_competing\_risks
+======================================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_competing_risks
+
+.. include:: survml.simulate.make_competing_risks.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

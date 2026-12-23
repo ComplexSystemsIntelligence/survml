@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_km
+===================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_km
+
+.. include:: survml.viz.plot_km.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

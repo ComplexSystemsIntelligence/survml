@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/preface.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/01-integrated-survival-analysis.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/02-classical-building-blocks.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/03-mixtures-of-local-survival-models.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/04-frequent-itemsets-and-competing-risks.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/05-sequential-patterns-with-time-dependent.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/06-competing-risks-regression.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/07-beyond-the-classical-toolbox.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/08-root-causes-of-long-durations.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/a-api-reference.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/b-survml-and-other-survival-software.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/c-the-example-gallery.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/survml/book/references.html</loc></url>
+</urlset>

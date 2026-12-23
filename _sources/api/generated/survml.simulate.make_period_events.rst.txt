@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_period\_events
+====================================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_period_events
+
+.. include:: survml.simulate.make_period_events.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

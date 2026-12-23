@@ -1,0 +1,12 @@
+﻿survml.stacking.stack
+=====================
+
+.. currentmodule:: survml.stacking
+
+.. autofunction:: stack
+
+.. include:: survml.stacking.stack.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

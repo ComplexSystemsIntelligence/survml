@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_cure
+==========================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_cure
+
+.. include:: survml.simulate.make_cure.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.simulate.make\_event\_log
+================================
+
+.. currentmodule:: survml.simulate
+
+.. autofunction:: make_event_log
+
+.. include:: survml.simulate.make_event_log.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

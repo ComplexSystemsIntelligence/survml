@@ -1,0 +1,12 @@
+﻿survml.distributions.get\_distribution
+======================================
+
+.. currentmodule:: survml.distributions
+
+.. autofunction:: get_distribution
+
+.. include:: survml.distributions.get_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

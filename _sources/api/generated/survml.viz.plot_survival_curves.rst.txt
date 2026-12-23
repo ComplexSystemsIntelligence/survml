@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_survival\_curves
+=================================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_survival_curves
+
+.. include:: survml.viz.plot_survival_curves.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

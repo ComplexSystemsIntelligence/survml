@@ -1,0 +1,12 @@
+﻿survml.datasets.pbcseq\_periods
+===============================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: pbcseq_periods
+
+.. include:: survml.datasets.pbcseq_periods.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

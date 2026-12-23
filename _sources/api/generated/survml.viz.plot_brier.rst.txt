@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_brier
+======================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_brier
+
+.. include:: survml.viz.plot_brier.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

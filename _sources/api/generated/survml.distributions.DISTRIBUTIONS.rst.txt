@@ -1,0 +1,6 @@
+﻿survml.distributions.DISTRIBUTIONS
+==================================
+
+.. currentmodule:: survml.distributions
+
+.. autodata:: DISTRIBUTIONS

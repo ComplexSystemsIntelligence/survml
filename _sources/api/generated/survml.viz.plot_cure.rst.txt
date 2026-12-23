@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_cure
+=====================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_cure
+
+.. include:: survml.viz.plot_cure.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

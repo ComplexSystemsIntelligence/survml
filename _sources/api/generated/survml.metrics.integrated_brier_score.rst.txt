@@ -1,0 +1,12 @@
+﻿survml.metrics.integrated\_brier\_score
+=======================================
+
+.. currentmodule:: survml.metrics
+
+.. autofunction:: integrated_brier_score
+
+.. include:: survml.metrics.integrated_brier_score.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

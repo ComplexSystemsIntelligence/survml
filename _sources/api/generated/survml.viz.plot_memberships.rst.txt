@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_memberships
+============================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_memberships
+
+.. include:: survml.viz.plot_memberships.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

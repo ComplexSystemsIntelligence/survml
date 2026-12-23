@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_lpb
+====================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_lpb
+
+.. include:: survml.viz.plot_lpb.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

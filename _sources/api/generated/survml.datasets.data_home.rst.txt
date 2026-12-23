@@ -1,0 +1,12 @@
+﻿survml.datasets.data\_home
+==========================
+
+.. currentmodule:: survml.datasets
+
+.. autofunction:: data_home
+
+.. include:: survml.datasets.data_home.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

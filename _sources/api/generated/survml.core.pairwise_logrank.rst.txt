@@ -1,0 +1,12 @@
+﻿survml.core.pairwise\_logrank
+=============================
+
+.. currentmodule:: survml.core
+
+.. autofunction:: pairwise_logrank
+
+.. include:: survml.core.pairwise_logrank.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

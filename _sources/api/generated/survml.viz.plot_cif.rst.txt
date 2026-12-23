@@ -1,0 +1,12 @@
+﻿survml.viz.plot\_cif
+====================
+
+.. currentmodule:: survml.viz
+
+.. autofunction:: plot_cif
+
+.. include:: survml.viz.plot_cif.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿survml.patterns.sequential\_rules
+=================================
+
+.. currentmodule:: survml.patterns
+
+.. autofunction:: sequential_rules
+
+.. include:: survml.patterns.sequential_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
