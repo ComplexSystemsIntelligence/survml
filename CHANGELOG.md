@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+Corrections of the EM algorithm of `ClusterWeightedSurvival` when a cluster is left with almost no events.
+
+* The censored log-likelihood no longer evaluates `0 * (-inf)`, which gave NaN and stopped the fit
+  (`survml.distributions`, and the same expression in `survml.cure`).
+* A Weibull cluster without events keeps its previous parameters instead of jumping to a default, so the
+  likelihood does not fall.
+* Refitting an object no longer starts from the parameters of the previous fit or restart; a larger
+  `n_components` raised an `IndexError`.
+* The log-logistic log-density and log-survival are finite in the far tail, where `z**shape` overflowed.
+* New attribute `effective_events_`; `fit` warns if a cluster has fewer than two effective events.
+
+Results that may change: fits with several restarts (`n_init > 1`) and fits in which a cluster loses its events.
+The numbers of the gallery and the book are unchanged.
+
 ## 1.0 (December 2026)
 
 First release.

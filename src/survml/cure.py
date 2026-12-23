@@ -94,7 +94,7 @@ class MixtureCure:
         d = self._d
         Su = np.exp(-H)
         with np.errstate(divide="ignore"):
-            ll = d * (np.log(pi) + logh - H) + (1 - d) * np.log(1 - pi + pi * Su)
+            ll = np.where(d > 0, np.log(pi) + logh - H, np.log(1 - pi + pi * Su))  # not a sum: 0 * (-inf) is NaN
         return float(np.sum(ll))
 
     def fit(self, time, event, Z=None, X=None):

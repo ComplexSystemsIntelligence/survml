@@ -40,6 +40,7 @@ Additions of survml (new)
 
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 from typing import Sequence
 
@@ -121,6 +122,8 @@ class ClusterWeightedSurvival:
         Hard cluster labels.
     loglik_, aic_, bic_ : float
     n_parameters_ : int
+    effective_events_ : ndarray
+        Weighted number of events in every cluster; :meth:`fit` warns below two.
     history_ : list of float
         Log-likelihood after every iteration of the best restart.
     """
@@ -212,6 +215,13 @@ class ClusterWeightedSurvival:
         self.history_ = best["history"]
         self.n_iter_ = len(best["history"])
         self.converged_ = best["converged"]
+        self.effective_events_ = (best["R"] * (w * d)[:, None]).sum(axis=0)
+        few = np.flatnonzero(self.effective_events_ < 2)
+        if few.size:
+            warnings.warn(
+                "fewer than two effective events in cluster " + ", ".join(str(j + 1) for j in few)
+                + "; the lifetime parameters there are not determined by the data. Use fewer clusters.",
+                UserWarning, stacklevel=2)
         self.n_samples_ = float(w.sum())
         self.n_parameters_ = self._count_parameters()
         self.aic_ = 2 * self.n_parameters_ - 2 * self.loglik_
@@ -285,6 +295,11 @@ class ClusterWeightedSurvival:
 
     def _em(self, t, d, w, xc, codes, R):
         history, converged = [], False
+        # the local fits start from the parameters of the previous iteration; those of an
+        # earlier start or of an earlier fit must not leak into this one
+        for k in ("scales_", "shapes_"):
+            if hasattr(self, k):
+                delattr(self, k)
         for k, v in self._mstep(t, d, w, xc, codes, R).items():
             setattr(self, k, v)
         prev = -np.inf
