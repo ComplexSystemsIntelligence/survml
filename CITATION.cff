@@ -7,11 +7,11 @@ date-released: 2026-12-23
 doi: 10.5281/zenodo.24851665
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24851665
-    description: "All versions (concept DOI)"
+    value: "10.5281/zenodo.25567305"
+    description: "Version 1.0.1 (Zenodo)"
   - type: doi
-    value: 10.5281/zenodo.24851666
-    description: "Version 1.0"
+    value: "10.5281/zenodo.24851665"
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/survml"
 url: "https://complexsystemsintelligence.github.io/survml"
